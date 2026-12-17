@@ -50,7 +50,7 @@ function alerts(s, mode) {
     const z = P.zones.find((z) => z.id === id);
     if (load >= 80) out.push(["red", `${z.name}: slodze ${load} %`, podi ? "Ekrānos un apraidē novirzām uz Izeju 2 un 3; sektoru izlaišana ar 10 min starpību." : "Nav redzams: 2028 dispečers to uzzināja no policijas rācijas."]);
   }
-  if (s.wait > 20) out.push(["red", `Tramvaja gaidīšana ~${s.wait} min`, podi ? "+4 tramvaji līnijā 11, laiž no depo 30 min pirms beigām." : "Papildu reisi bija ieplānoti pēc Excel, nevis pēc pieprasījuma."]);
+  if (s.wait > 20) out.push(["red", `Tramvaja gaidīšana ~${s.wait} min`, podi ? "+4 tramvaji līnijā 11, laiž no depo 30 min pirms koncerta beigām." : "Papildu reisi bija ieplānoti pēc Excel, nevis pēc pieprasījuma."]);
   else if (s.tramCap > s.tramDemand * 1.6 && s.h > 10) out.push(["amber", "Tramvaji brauc pustukši", podi ? "Pārceļam 2 vagonus uz līniju, kur pieprasījums aug." : "Tukši vagoni vienā vietā, rindas citā."]);
   if (s.busWaiting > 5) out.push(["red", `${s.busWaiting} dalībnieku autobusi gaida izkāpšanai`, podi ? "Pārliekam kavētājus uz brīviem slotiem Kokneses pr. un Ezermalas ielā; šoferiem SMS ar jauno vietu." : "Izkāpšanas vietas sastrēgst, nobīde iet pa ķēdi uz visu dienas grafiku."]);
   else if (s.busesNow > 20 && podi) out.push(["amber", `${s.busesNow} autobusi tuvojas`, `${s.busOnTime} % savā slotā; 3 kavējas >15 min, sloti pārlikti automātiski.`]);
@@ -94,7 +94,7 @@ function render() {
     ["Izeju max slodze", `${maxExit} %`, maxExit >= 80 ? "bīstami" : "normā", loadColor(maxExit)],
     ["Gaidīšana pieturā", `${s.wait} min`, `jauda ${fmtN(s.tramCap)} / pieprasījums ${fmtN(s.tramDemand)}`, s.wait > 20 ? "#c8312b" : "#2e8b57"],
     ["Autobusi savā slotā", `${s.busOnTime} %`, `${s.busesNow} autobusi tuvojas`, s.busOnTime < 80 ? "#c8312b" : "#2e8b57"],
-    ["Autobusi gaida >10 min", `${s.busWaiting}`, "izkāpšanas vietās", s.busWaiting > 5 ? "#c8312b" : "#2e8b57"],
+    ["Autobusi gaida > 10 min", `${s.busWaiting}`, "izkāpšanas vietās", s.busWaiting > 5 ? "#c8312b" : "#2e8b57"],
     ["Naktsmītnes: konflikti", `${s.doubleBookings}`, "dubultrezervācijas", s.doubleBookings ? "#c8312b" : "#2e8b57"],
     ["Naktsmītņu noslodze", `${s.lodging} %`, "šonakt, 142 telpas", s.lodging > 95 ? "#f0a020" : "#2e8b57"],
   ];
@@ -116,7 +116,7 @@ function renderStatic() {
   $("#schema-ver").textContent = P.schemaVersion;
   const total = P.budget.reduce((a, [, v]) => a + v, 0);
   $("#schema").innerHTML = `
-    <p class="lead"><b>Mēra solījums:</b> “${esc(P.promise)}” <b>Fokuss:</b> ${esc(P.focus)} Viens PODI DWH un dispečeru panelis visām trim; bez personas datiem.</p>
+    <p class="lead"><b>Mēra solījums:</b> „${esc(P.promise)}” <b>Fokuss:</b> ${esc(P.focus)} Viens PODI DWH un dispečeru panelis visām trim; bez personas datiem.</p>
     <table class="schema"><thead><tr><th>Problēma</th>${P.columns.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
     <tbody>${P.rows.map((r) => `<tr><td class="rowname">${esc(r.name)}<small>${esc(r.tag)}</small></td>${r.cells.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <div class="budget"><b>Budžets ${fmtN(total)} €:</b> ${P.budget.map(([k, v]) => `${esc(k)} ${v / 1000}k`).join(" · ")}</div>
@@ -127,9 +127,9 @@ function renderStatic() {
     <p class="lead">Ja nekas slikts nenotiek, pierādījums ir procesa rādītāji pret 2028 un pret ģenerālmēģinājumu, nevis incidentu skaits.</p>`;
   $("#brief").innerHTML = `
     <h2>Uzdevums</h2>
-    <p class="lead"><b>Mēra solījums:</b> “${esc(P.promise)}”</p>
+    <p class="lead"><b>Mēra solījums:</b> „${esc(P.promise)}”</p>
     <p>PODI darba grupa: <b>50 000 €</b> un <b>3 mēneši</b>. Izvēlēties 3–4 problēmas no 10 un pamatot. Vērtē: lēmumu pamatotību un ekonomisko efektivitāti.</p>
-    <p><b>Mūsu fokuss:</b> ${esc(P.focus)}</p><p>Iesniedzam: Shēma v1 (iesniegta), Shēma v2 (pēc incidentiem), Slaids domei, vienlapis. Pilsētas atbildes: cilne “Incidenti”.</p>
+    <p><b>Mūsu fokuss:</b> ${esc(P.focus)}</p><p>Iesniedzam: Shēma v1 (iesniegta), Shēma v2 (pēc incidentiem), Slaids domei, vienlapis. Pilsētas atbildes: cilne „Incidenti”.</p>
     <p>Komandas panelis: <a href="https://3-64-64-72.sslip.io/t/uvfwd7" target="_blank" rel="noreferrer">3-64-64-72.sslip.io/t/uvfwd7</a> · Repo: <code>sarkanmagij/hack-lmt-dziesmu-svetki</code> (docs/uzdevums.md, docs/plans.md)</p>
     <h3>Pilsētas atbildes → ko mainījām</h3>
     <table class="schema"><thead><tr><th>Kas</th><th>Ko atbildēja</th><th>Ko mainījām risinājumā</th></tr></thead>

@@ -7,7 +7,7 @@ td.row { background:#ffd23f; font-weight:800; font-size:14px; } td.row small { d
 .budget { margin-top:10px; border:2px solid #1d1b18; padding:8px 10px; font-size:13px; background:#f6f1e4; } .foot { margin-top:8px; font-size:11.5px; color:#333; }
 </style></head><body><div id="o"></div><script src="data.js"></script><script>
 const P=window.PODI;
-document.getElementById("o").innerHTML=`<h1>Šķēres · PODI: “Ikviens nokļūst uz svētkiem un mājās droši, un mēs to pierādām ar datiem”</h1>
+document.getElementById("o").innerHTML=`<h1>Šķēres · PODI: „Ikviens nokļūst uz svētkiem un mājās droši, un mēs to pierādām ar datiem”</h1>
 <p class="sub">Shēma ${P.schemaVersion}. Fokuss: kā cilvēki <b>atbrauc</b> (B: dalībnieku autobusi), kur <b>pārnakšņo</b> (C: naktsmītnes) un kā <b>tiek mājās</b> (A: tramvaji un iziešana). Viens PODI DWH un dispečeru panelis visām trim; bez operatoru un personas datiem.</p>
 <table><thead><tr><th style="width:9%">Problēma</th>${P.columns.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>
 ${P.rows.map(r=>`<tr><td class="row">${r.name}<small>${r.tag}</small></td>${r.cells.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>

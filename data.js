@@ -7,17 +7,17 @@ window.PODI = {
   columns: ["1 Avoti", "2 Ievākšana", "3 Glabāšana", "4 Apstrāde", "5 Rādītāji", "6 Lietošana", "7 Pārvaldība"],
   rows: [
   {
-    "summary": "izeju skaitītāji pie vārtiem 5–11 un prognoze pēc programmas; papildu tramvaji 30 min pirms beigām, stjuarti izlaiž pa vārtu grupām, ekrāni novirza uz brīvāko vārtu",
+    "summary": "izeju skaitītāji pie 5.–11. vārtiem un prognoze pēc programmas; papildu tramvaji 30 min pirms koncerta beigām, stjuarti izlaiž pa vārtu grupām, ekrāni novirza uz brīvākajiem vārtiem",
     "name": "A. Tramvaji un iziešana no Mežaparka",
     "tag": "#4 + #1",
     "cells": [
-      "Izeju skaitītāji pie vārtiem 5–11 (jauni, noma: esošie skaita tikai ienākošos); estrādes sektoru → vārtu karte (2023: 5. vārti 1A–4A, 6. vārti 1C–4B, 7. vārti 3E–5F, 8.–10. vārti 1E–2G); svētku programma; RS GTFS jauda; e-talonu validācijas 2023 (tramvajā 11 ×3,5, maksimums ×4,6); stjuartu anonīma skaitīšana pieturās",
-      "Izeju un pieturu skaitītāji ik 1–5 min; programma pēc izmaiņām; GTFS un vēsturiskās validācijas vienreiz (reāllaikā e-taloni nav pieejami, RS GPS ieviešana prasa 3 gadus)",
+      "Izeju skaitītāji pie 5.–11. vārtiem (jauni, noma: esošie skaita tikai ienākošos); estrādes sektoru → vārtu karte (2023: 5. vārti 1A–4A, 6. vārti 1C–4B, 7. vārti 3E–5F, 8.–10. vārti 1E–2G); svētku programma; RS GTFS jauda; 2023. gada e-talonu validācijas (11. tramvajā ×3,5, maksimums ×4,6); stjuartu anonīma skaitīšana pieturās",
+      "Izeju un pieturu skaitītāji ik pēc 1–5 min; programma pēc izmaiņām; GTFS un vēsturiskās validācijas vienreiz (reāllaikā e-taloni nav pieejami, RS GPS ieviešana prasa 3 gadus)",
       "PODI DWH (Postgres): skaitītāju straume → 15 min agregāti; 2023. gada validācijas kā prognozes bāze",
       "Prognoze: cik cilvēku izies pēc 30/60 min (programma + ienākušo skaits − iznākušo skaits); pieprasījums pret GTFS jaudu pa pieturām; izeju slodze",
-      "Ilgākā gaidīšana pieturā; laiks, līdz Mežaparks iztukšojas; izejas slodze %; cilvēku skaits parkā tagad",
-      "PODI dispečeri: papildu tramvaji no depo 30 min pirms beigām (pēc prognozes, nevis GPS); stjuarti izlaiž pa vārtu grupām (5 → 6 → 7 → 8–10) bez programmas pagarināšanas; ekrāni novirza uz brīvāko vārtu; dalībnieku autobusi izbrauc laika logā ~45 min pēc beigām (Satiksmes dep.: jā); oficiāla taksometru savākšanas vieta (pilsēta: var); policija tikai ārkārtas gadījumā",
-      "Skaitītājus kontrolē organizators, PODI saņem datus. Bez personas datiem. Kontrole: ienākušie pret iznākušajiem. Ja skaitītāji krīt: stjuartu skaitīšana + grafiks"
+      "Ilgākā gaidīšana pieturā; laiks, līdz Mežaparks iztukšojas; izeju slodze (%); cilvēku skaits parkā (reāllaikā)",
+      "PODI dispečeri: papildu tramvaji no depo 30 min pirms koncerta beigām (pēc prognozes, nevis GPS); stjuarti izlaiž pa vārtu grupām (5 → 6 → 7 → 8–10) bez programmas pagarināšanas; ekrāni novirza uz brīvākajiem vārtiem; dalībnieku autobusi izbrauc laika logā ~45 min pēc beigām (Satiksmes dep.: jā); oficiāla taksometru iekāpšanas zona (pilsēta: var); policija tikai ārkārtas gadījumā",
+      "Skaitītājus kontrolē organizators, PODI saņem datus. Bez personas datiem. Kontrole: ienākušie pret iznākušajiem. Ja skaitītāji nedarbojas: stjuartu skaitīšana + grafiks"
     ]
   },
   {
@@ -25,31 +25,31 @@ window.PODI = {
     "name": "B. Dalībnieku autobusi",
     "tag": "#5",
     "cells": [
-      "Esošā dalībnieku reģistrācijas lietotne (kolektīvs, novads, cilvēku skaits, mītne, uzstāšanās laiks); pārvadātāju pieteikumi (auto nr., izbraukšana); šoferu darba telefonu atrašanās vieta (ar pārvadātāja vienošanos); izkāpšanas vietas (katrā 2 autobusi, apstiprina RS); autobusu stāvvieta Mežaparkā pie estrādes",
-      "Tiešsaistes forma Excel vietā; GPS ik 1 min; izkāpšanas vietu statuss no stjuartiem (app)",
+      "Esošā dalībnieku reģistrācijas lietotne (kolektīvs, novads, cilvēku skaits, naktsmītne, uzstāšanās laiks); pārvadātāju pieteikumi (auto Nr., izbraukšana); šoferu darba telefonu atrašanās vieta (pēc vienošanās ar pārvadātāju); izkāpšanas vietas (katrā 2 autobusi, apstiprina RS); autobusu stāvvieta Mežaparkā pie estrādes",
+      "Tiešsaistes forma Excel vietā; GPS ik pēc 1 min; izkāpšanas vietu statuss no stjuartiem (lietotnē)",
       "PODI DWH: autobuss × reiss × izkāpšanas laiks (slots)",
       "Izkāpšanas laiku rezervācija: vieta × 10 min × 2 autobusi; ETA no GPS; kavētāju pārvirzīšana uz brīvu vietu (pilsēta atļauj pārplānot), pirms veidojas ķēdes nobīde",
-      "Autobusi, kas izkāpj savā slotā %; vidējā nobīde no grafika; autobusi, kas gaida >10 min; kolektīvi, kas nokavē uzstāšanos (mērķis 0)",
-      "PODI dispečers pārdala slotus; šoferis saņem SMS/saiti ar vietu un laiku; pēc izkāpšanas autobuss gaida stāvvietā pie estrādes, nevis uz ielas; stjuarti izkāpšanas vietās",
-      "Datu īpašnieks: svētku organizators. GPS tikai ar pārvadātāja vienošanos un darba telefoniem, tikai svētku dienās. Integrējam esošajā dalībnieku lietotnē, nevis būvējam jaunu. Ja GPS krīt: zvans šoferim + stjuartu atzīmes"
+      "Autobusi, kas ierodas savā slotā (%); vidējā nobīde no grafika; autobusi, kas gaida > 10 min; kolektīvi, kas nokavē uzstāšanos (mērķis 0)",
+      "PODI dispečers pārdala slotus; šoferis saņem SMS/saiti ar vietu un laiku; pēc pasažieru izkāpšanas autobuss gaida stāvvietā pie estrādes, nevis uz ielas; stjuarti izkāpšanas vietās",
+      "Datu īpašnieks: svētku organizators. GPS tikai pēc vienošanās ar pārvadātāju un tikai darba telefonos, tikai svētku dienās. Integrējam esošajā dalībnieku lietotnē, nevis būvējam jaunu. Ja GPS nedarbojas: zvans šoferim + stjuartu atzīmes"
     ]
   },
   {
-    "summary": "viens reģistrs “telpa × nakts”, kurā dubultrezervācija nav iespējama; 3 sistēmas sinhronizē, skolas no data.gov.lv, reģistrēšanās ar QR",
+    "summary": "viens reģistrs „telpa × nakts”, kurā dubultrezervācija nav iespējama; 3 sistēmas sinhronizē, skolas no data.gov.lv, reģistrēšanās ar QR",
     "name": "C. Naktsmītnes",
     "tag": "#8",
     "cells": [
       "3 esošās rezervāciju sistēmas (iepirkuma uzvarētāju, eksports CSV/API); telpu atļautā ietilpība pēc ugunsdrošības prasībām (pilsētai ir); izglītības iestāžu teritorijas (data.gov.lv); dalībnieku reģistrs (grupas lielums)",
       "Vienreizēja ielāde + nakts sinhronizācija no 3 sistēmām; jaunas rezervācijas tikai caur vienu API",
-      "Viena galvenā tabula “telpa × nakts” ar unikalitātes ierobežojumu (dubultrezervācija nav iespējama)",
-      "Dublikātu un konfliktu atrašana starp sistēmām; ietilpība = platība m² / 4 m² uz cilvēku (mēra norāde), ja nav ugunsdrošības skaitļa; grupas lielums pret ietilpību; attālums līdz Mežaparkam un tramvajam",
-      "Dubultrezervācijas (mērķis 0); grupas ar apstiprinātu vietu 14 d pirms svētkiem (100 %); noslodze %; grupas, kas ierodas pilnā zālē (0)",
-      "Naktsmītņu koordinators; grupa saņem apstiprinājumu ar adresi; ierodoties grupa piesakās ar QR kodu uz kolektīva kartes (DPS: drīkst), skenē brīvprātīgie koordinatori, un noslodze atjaunojas",
+      "Viena galvenā tabula „telpa × nakts” ar unikalitātes ierobežojumu (dubultrezervācija nav iespējama)",
+      "Dublikātu un konfliktu atrašana starp sistēmām; ietilpība = platība m² / 4 m² uz cilvēku (mēra norāde), ja nav ugunsdrošības noteiktās ietilpības; grupas lielums pret ietilpību; attālums līdz Mežaparkam un tramvajam",
+      "Dubultrezervācijas (mērķis 0); grupas ar apstiprinātu vietu 14 dienas pirms svētkiem (100 %); noslodze (%); grupas, kas ierodas pilnā zālē (0)",
+      "Naktsmītņu koordinators; grupa saņem apstiprinājumu ar adresi; ierodoties grupa reģistrējas ar QR kodu uz kolektīva kartes (DAS: drīkst), skenē brīvprātīgie koordinatori, un noslodze atjaunojas",
       "Viens īpašnieks: PODI naktsmītņu koordinators. Pilsēta nosaka datumu, no kura jaunas rezervācijas pieņem tikai vienotajā reģistrā. Tikai grupu līmeņa dati. Ja API nestrādā: katru vakaru izdrukāts saraksts"
     ]
   }
 ],
-  budget: [["Izeju un pieturu skaitītāji (noma)", 8000], ["RS grafika/jaudas integrācija + 2023 validāciju modelis", 6000], ["Autobusu GPS saites + slotu rezervācija", 9000], ["Vienotais naktsmītņu reģistrs + 3 sistēmu integrācija", 9000], ["PODI DWH un straumes", 5000], ["Dispečeru panelis", 6000], ["Testi un ģenerālmēģinājums", 3000], ["Rezerve", 4000]],
+  budget: [["Izeju un pieturu skaitītāji (noma)", 8000], ["RS grafika/jaudas integrācija + 2023. gada validāciju modelis", 6000], ["Autobusu GPS saites + slotu rezervācija", 9000], ["Vienotais naktsmītņu reģistrs + 3 sistēmu integrācija", 9000], ["PODI DWH un straumes", 5000], ["Dispečeru panelis", 6000], ["Testi un ģenerālmēģinājums", 3000], ["Rezerve", 4000]],
   notDoing: [
   [
     "#2 Info",
@@ -61,15 +61,15 @@ window.PODI = {
   ],
   [
     "#6 Apmeklētāju skaits",
-    "operatoru dati prasa ilgu DPO izvērtējumu; daļu dod A skaitītāji un e-taloni"
+    "operatoru dati prasa ilgu DAS izvērtējumu; daļu dod A skaitītāji un e-taloni"
   ],
   [
     "#7 Mediķi",
-    "NMPD jau plāno pēc maršruta; varam iedot A datus"
+    "NMPD jau plāno pēc maršruta; varam nodot A datus"
   ],
   [
     "#9 Ēdiens",
-    "tirgotāju bizness"
+    "tirgotāju atbildība"
   ],
   [
     "#10 Tiešraide",
@@ -77,11 +77,11 @@ window.PODI = {
   ],
   [
     "#11 Pazudis bērns",
-    "personas dati, augsts DPO risks"
+    "personas dati, augsts datu aizsardzības risks"
   ]
 ],
-  cityLog: [["Satiksmes departaments", "Dati ir, daļa publiski data.gov.lv; PODI algas sedz pilsēta, 50k ir papildus", "Budžetā tikai tehnoloģijas un dati; ielādējām data.gov.lv datus"], ["Datu aizsardzības speciālists", "Šūnu apraide/operatoru dati: “are you sure… paies laiks”", "Atteicāmies no operatoru datiem; tikai agregāti un grupu dati"], ["Satiksmes departaments", "Vārtu skaitītāji skaita tikai ienākošos; e-taloni tikai vēsturiski; tramvaju GPS ieviešana 3 gadi", "Jauni izeju un pieturu skaitītāji; papildu tramvaji pēc prognozes, nevis GPS"], ["Datu aizsardzības speciālists", "Autobusus var pārplānot; vietā 2 autobusi; GPS ar pārvadātāja vienošanos un darba telefoniem", "Sloti “vieta × 10 min × 2 autobusi”; GPS tikai ar vienošanos"], ["Mērs", "3 sistēmas: meklējiet iepirkuma uzvarētājus; pilsēta var noteikt vienoto reģistru; ietilpība ir zināma", "Vienotais reģistrs no noteikta datuma; ietilpība pēc ugunsdrošības prasībām"], ["Festivāla organizators", "Cilvēki neies projām dziesmu laikā; programmas pagarinājums “jo mazāk, jo labāk”", "Sektoru izlaišana ar stjuartiem bez programmas pagarināšanas"], ["Satiksmes departaments", "RS apstiprina izkāpšanas vietas; autobusiem ir stāvvieta Mežaparkā pie estrādes", "Pēc izkāpšanas autobusi gaida stāvvietā, nevis uz ielas"], ["Mērs", "Skolām pieņemiet ietilpību pēc m²", "Ietilpība = m² / 4 m² uz cilvēku, ja nav ugunsdrošības skaitļa"], ["Datu aizsardzības speciālists", "Stjuartu anonīma skaitīšana un QR uz kolektīvu kartēm: drīkst", "Stjuartu skaitīšana pieturās (A) un QR reģistrācija naktsmītnēs (C)"], ["Festivāla organizators", "Estrādes karte ir publiski pieejama", "Izmantojam 2023. gada sektoru → vārtu sadalījumu (vārti 5–11) izlaišanas kārtībai"], ["Satiksmes departaments", "Atsevišķa izbraukšanas iela autobusiem maksā papildus", "Bezmaksas variants: autobusi gaida stāvvietā un izbrauc laika logā pēc galvenās plūsmas"],
-    ["Satiksmes departaments", "Taksometru savākšanas vieta: var; naktsmītnēs ir brīvprātīgie koordinatori; autobusu laika logs pēc koncerta: jā", "A: taksometru savākšanas vieta un autobusu logs ~45 min pēc beigām; C: QR skenē brīvprātīgie koordinatori"]],
+  cityLog: [["Satiksmes departaments", "Dati ir, daļa publiski data.gov.lv; PODI algas sedz pilsēta, 50k ir papildus", "Budžetā tikai tehnoloģijas un dati; ielādējām data.gov.lv datus"], ["Datu aizsardzības speciālists", "Šūnu apraide/operatoru dati: „are you sure… paies laiks”", "Atteicāmies no operatoru datiem; tikai agregāti un grupu dati"], ["Satiksmes departaments", "Vārtu skaitītāji skaita tikai ienākošos; e-taloni tikai vēsturiski; tramvaju GPS ieviešana 3 gadi", "Jauni izeju un pieturu skaitītāji; papildu tramvaji pēc prognozes, nevis GPS"], ["Datu aizsardzības speciālists", "Autobusus var pārplānot; vietā 2 autobusi; GPS pēc vienošanās ar pārvadātāju un tikai darba telefonos", "Sloti „vieta × 10 min × 2 autobusi”; GPS tikai ar vienošanos"], ["Mērs", "3 sistēmas: meklējiet iepirkuma uzvarētājus; pilsēta var noteikt vienoto reģistru; ietilpība ir zināma", "Vienotais reģistrs no noteikta datuma; ietilpība pēc ugunsdrošības prasībām"], ["Festivāla organizators", "Cilvēki neies projām dziesmu laikā; programmas pagarinājums „jo mazāk, jo labāk”", "Sektoru izlaišana ar stjuartiem bez programmas pagarināšanas"], ["Satiksmes departaments", "RS apstiprina izkāpšanas vietas; autobusiem ir stāvvieta Mežaparkā pie estrādes", "Pēc izkāpšanas autobusi gaida stāvvietā, nevis uz ielas"], ["Mērs", "Skolām pieņemiet ietilpību pēc m²", "Ietilpība = m² / 4 m² uz cilvēku, ja nav ugunsdrošības noteiktās ietilpības"], ["Datu aizsardzības speciālists", "Stjuartu anonīma skaitīšana un QR uz kolektīvu kartēm: drīkst", "Stjuartu skaitīšana pieturās (A) un QR reģistrācija naktsmītnēs (C)"], ["Festivāla organizators", "Estrādes karte ir publiski pieejama", "Izmantojam 2023. gada sektoru → vārtu sadalījumu (vārti 5–11) izlaišanas kārtībai"], ["Satiksmes departaments", "Atsevišķa izbraukšanas iela autobusiem maksā papildus", "Bezmaksas variants: autobusi gaida stāvvietā un izbrauc laika logā pēc galvenās plūsmas"],
+    ["Satiksmes departaments", "Taksometru iekāpšanas zona: var; naktsmītnēs ir brīvprātīgie koordinatori; autobusu laika logs pēc koncerta: jā", "A: taksometru iekāpšanas zona un autobusu logs ~45 min pēc beigām; C: QR skenē brīvprātīgie koordinatori"]],
   qa: [
   [
     "Kuru lēmumu šie dati maina, kurš to pieņem un cik ātri?",
@@ -105,11 +105,11 @@ window.PODI = {
   ],
   [
     "Kā notestēt pirms svētkiem, un kas liktu apstāties?",
-    "A: Rīgas maratons un ģenerālmēģinājums (prognoze pret faktu, apstājamies, ja kļūda >30 %). B: 20 autobusi ģenerālmēģinājumā (apstājamies, ja <70 % ierodas slotā). C: importējam 3 sistēmas un skaitām konfliktus; ja tos nevar atrisināt automātiski, sistēmu nepalaižam."
+    "A: Rīgas maratons un ģenerālmēģinājums (prognoze pret faktu, apstājamies, ja kļūda > 30 %). B: 20 autobusu ģenerālmēģinājumā (apstājamies, ja < 70 % ierodas slotā). C: importējam 3 sistēmas un skaitām konfliktus; ja tos nevar atrisināt automātiski, sistēmu nepalaižam."
   ],
   [
     "Kā pierādīsiet panākumus, ja nekas slikts nenotiek?",
-    "Mēram procesu pret 2028: iztukšošanās laiks, maksimālā gaidīšana pieturā, autobusi savā slotā, kolektīvi, kas nokavē uzstāšanos, dubultrezervācijas. Visi rādītāji tiek ierakstīti automātiski."
+    "Mērām procesu pret 2028: iztukšošanās laiks, maksimālā gaidīšana pieturā, autobusi savā slotā, kolektīvi, kas nokavē uzstāšanos, dubultrezervācijas. Visi rādītāji tiek ierakstīti automātiski."
   ],
   [
     "Kāpēc neiztērēt 50 000 € studentiem un papildu tramvajiem?",
@@ -117,17 +117,17 @@ window.PODI = {
   ],
   [
     "Vai DPO to apstiprinātu?",
-    "Jā: neizmantojam mobilo operatoru datus (DPO teica, ka izvērtējums prasīs laiku). Visi dati ir agregāti vai grupu līmenī; šofera tālrunis tikai svētku laikā, pēc tam dzēsts."
+    "Jā: neizmantojam mobilo operatoru datus (DAS teica, ka izvērtējums prasīs laiku). Visi dati ir agregāti vai grupu līmenī; šofera tālruņa GPS dati tikai svētku laikā, pēc tam tiek dzēsti."
   ]
 ],
-  proof: [["Laiks, līdz Mežaparks iztukšojas", "2028: 60 000 pie izejām vienlaikus, satiksme paralizēta", "≤ 75 min", "izeju skaitītāji"], ["Ilgākā gaidīšana tramvaja pieturā", "2028: 2 h rindas", "≤ 20 min", "pieturu skaitītāji"], ["Pustukšie / pārpildītie reisi", "2028: tukši vai pārpildīti", "< 10 %", "pieturu skaitītāji + GTFS jauda"], ["Autobusi, kas izkāpj savā slotā", "2028: ~300 autobusi pēc Excel, vietas sastrēga", "≥ 90 %", "GPS saite + stjuartu atzīmes"], ["Kolektīvi, kas nokavē uzstāšanos", "2028: nav mērīts", "0", "dalībnieku reģistrs"], ["Dubultrezervācijas", "2028: skolas rezervētas divreiz, 3 sistēmas", "0", "vienotais reģistrs"]],
+  proof: [["Laiks, līdz Mežaparks iztukšojas", "60 000 pie izejām vienlaikus, satiksme paralizēta", "≤ 75 min", "izeju skaitītāji"], ["Ilgākā gaidīšana tramvaja pieturā", "2 h rindas", "≤ 20 min", "pieturu skaitītāji"], ["Pustukšie / pārpildītie reisi", "tukši vai pārpildīti", "< 10 %", "pieturu skaitītāji + GTFS jauda"], ["Autobusi, kas ierodas savā slotā", "~300 autobusu pēc Excel, vietas sastrēga", "≥ 90 %", "GPS saite + stjuartu atzīmes"], ["Kolektīvi, kas nokavē uzstāšanos", "nav mērīts", "0", "dalībnieku reģistrs"], ["Dubultrezervācijas", "skolas rezervētas divreiz, 3 sistēmas", "0", "vienotais reģistrs"]],
   // Mežaparks and the procession route (approximate, for the mock map)
   zones: [
     { id: "estrade", name: "Lielā estrāde", lat: 57.0008, lng: 24.1398, kind: "park" },
     { id: "exit1", name: "Izeja 1 (Kokneses pr.)", lat: 56.9968, lng: 24.1352, kind: "exit", cap: 9000 },
     { id: "exit2", name: "Izeja 2 (Hamburgas iela)", lat: 57.0030, lng: 24.1480, kind: "exit", cap: 6000 },
     { id: "exit3", name: "Izeja 3 (Ezermalas iela)", lat: 57.0058, lng: 24.1335, kind: "exit", cap: 5000 },
-    { id: "tram", name: "Tramvajs 11 · Mežaparks", lat: 56.9990, lng: 24.1490, kind: "tram" },
+    { id: "tram", name: "11. tramvajs · Mežaparks", lat: 56.9990, lng: 24.1490, kind: "tram" },
     { id: "waterA", name: "Ūdens punkts A (estrāde)", lat: 56.9998, lng: 24.1368, kind: "water" },
     { id: "waterB", name: "Ūdens punkts B (gājiens)", lat: 56.9566, lng: 24.1186, kind: "water" },
     { id: "route", name: "Gājiena maršruts", lat: 56.9555, lng: 24.1160, kind: "route" },

@@ -42,7 +42,7 @@
           <div class="kpi" style="border-left-color:#c8312b"><span>Pēc koncerta (22:00–01:30)</span><b>~200 / 15 min</b><small>validāciju gandrīz nav: pūlī cilvēki kāpj bez validēšanas, tātad e-taloni vieni pūli neredz → vajag izeju skaitītājus</small></div>
           <div class="kpi"><span>Iespējamās naktsmītnes ≤ 6 km no Mežaparka</span><b>${near.length}</b><small>IKSD iestāžu teritorijas; ${big.length} ar teritoriju ≥ 5000 m²</small></div>
         </div>
-        <h3>Tramvajs 11 (Mežaparks): validācijas ik 15 min</h3>
+        <h3>Tramvajs 11 (Mežaparks): validācijas ik pēc 15 min</h3>
         ${lineChart([{ label: "8.07.2023 svētku noslēgums", color: "#c8312b", points: d8 }, { label: "15.07.2023 parasta sestdiena", color: "#1f4fd1", points: d15 }])}
         <h3>Visi tramvaji: validācijas dienā, jūlijs 2023</h3>
         <div class="bars">${days.map((d) => `<div title="${d}: ${n(daily[d])}" style="height:${(100 * daily[d]) / dmax}%" class="${d >= "2023-07-01" && d <= "2023-07-09" ? "fest" : ""}"><span>${+d.slice(8)}</span></div>`).join("")}</div>
