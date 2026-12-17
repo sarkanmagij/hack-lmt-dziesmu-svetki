@@ -5,6 +5,11 @@ window.PODI = {
   schemaVersion: "v2",
   focus: "Kā cilvēki atbrauc (B: dalībnieku autobusi), kur pārnakšņo (C: naktsmītnes) un kā tiek mājās (A: tramvaji un iziešana no Mežaparka).",
   columns: ["1 Avoti", "2 Ievākšana", "3 Glabāšana", "4 Apstrāde", "5 Rādītāji", "6 Lietošana", "7 Pārvaldība"],
+  // Schema v2 = the v1 schema plus incident-driven changes shown in RED. Never rewrite v1 cells for an incident;
+  // append here instead. row: "A" | "B" | "C" | "new" (a new row: give name + all 7 texts in cells), col: 0..6 (1 Avoti .. 7 Pārvaldība),
+  // incident: the panel number, e.g. "#3". budgetChanges: [["what", +/-EUR, "#3"]] keep the total at 50 000.
+  v2changes: [],
+  budgetChanges: [],
   rows: [
   {
     "summary": "izeju skaitītāji pie 5.–11. vārtiem un prognoze pēc programmas; papildu tramvaji 30 min pirms koncerta beigām, stjuarti izlaiž pa vārtu grupām, ekrāni novirza uz brīvākajiem vārtiem",

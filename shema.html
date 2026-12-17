@@ -5,12 +5,13 @@ table { width:100%; border-collapse: collapse; table-layout: fixed; } th { backg
 td { border:1.5px solid #1d1b18; padding:7px; font-size:11.3px; vertical-align:top; line-height:1.33; }
 td.row { background:#ffd23f; font-weight:800; font-size:14px; } td.row small { display:block; font-weight:600; font-size:11px; margin-top:4px; }
 .budget { margin-top:10px; border:2px solid #1d1b18; padding:8px 10px; font-size:13px; background:#f6f1e4; } .foot { margin-top:8px; font-size:11.5px; color:#333; }
+.chg{color:#c8312b;font-weight:700;display:block;margin-top:5px} .chg small{font-weight:600} .legend{color:#c8312b;font-weight:700}
 </style></head><body><div id="o"></div><script src="data.js"></script><script>
-const P=window.PODI;
+const P=window.PODI; const v2=P.schemaVersion==="v2"; const chg=(row,col)=>(P.v2changes||[]).filter(c=>c.row===row&&c.col===col).map(c=>`<span class="chg">+ ${c.text} <small>(${c.incident})</small></span>`).join("");
 document.getElementById("o").innerHTML=`<h1>Šķēres · PODI: „Ikviens nokļūst uz svētkiem un mājās droši, un mēs to pierādām ar datiem”</h1>
 <p class="sub">Shēma ${P.schemaVersion}. Fokuss: kā cilvēki <b>atbrauc</b> (B: dalībnieku autobusi), kur <b>pārnakšņo</b> (C: naktsmītnes) un kā <b>tiek mājās</b> (A: tramvaji un iziešana). Viens PODI DWH un dispečeru panelis visām trim; bez operatoru un personas datiem.</p>
 <table><thead><tr><th style="width:9%">Problēma</th>${P.columns.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>
-${P.rows.map(r=>`<tr><td class="row">${r.name}<small>${r.tag}</small></td>${r.cells.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>
-<div class="budget"><b>Budžets 50 000 € (PODI algas jau sedz pilsēta):</b> ${P.budget.map(([k,v])=>`${k} ${v/1000}k`).join(" · ")}</div>
+${P.rows.map(r=>`<tr><td class="row">${r.name}<small>${r.tag}</small></td>${r.cells.map((c,i)=>`<td>${c}${v2?chg(r.name[0],i):""}</td>`).join("")}</tr>`).join("")}${v2?(P.v2changes||[]).filter(c=>c.row==="new").map(c=>`<tr class="chg"><td class="row" style="color:#c8312b">${c.name}<small>${c.incident||""}</small></td>${c.cells.map(t=>`<td class="chg" style="display:table-cell">${t}</td>`).join("")}</tr>`).join(""):""}</tbody></table>
+<div class="budget"><b>Budžets 50 000 € (PODI algas jau sedz pilsēta):</b> ${P.budget.map(([k,v])=>`${k} ${v/1000}k`).join(" · ")}${v2&&(P.budgetChanges||[]).length?`<span class="chg">${P.budgetChanges.map(([k,v,inc])=>`${v>0?"+":""}${v/1000}k ${k} (${inc})`).join(" · ")}</span>`:""}</div>${v2?`<p class="legend">Sarkanā krāsā: izmaiņas pēc incidentiem (Shēma v2).${(P.v2changes||[]).length?"":" Incidenti risinājumu pagaidām nemainīja."}</p>`:""}
 <p class="foot"><b>Kā pierādīsim:</b> pret 2028: ${P.proof.map(r=>`${r[0].toLowerCase()} ${r[2]}`).join("; ")}. <b>Neņemam:</b> ${P.notDoing.map(([k,w])=>`${k} (${w})`).join("; ")}.</p>`;
 </script></body></html>
