@@ -34,7 +34,13 @@ function sim(i, mode, heatPlus) {
   const heatRisk = Math.round(Math.min(100, Math.max(0, (temp - 22) * 9) * (route / 32000 + park / 60000)));
   const water = podi ? Math.max(42, 100 - 55 * bell(h, 13, 2)) : Math.max(0, 100 - 130 * Math.min(1, Math.max(0, (h - 9) / 3.5)));
   const medic = podi ? 7 : (route > 8000 ? 14 : 9);
-  return { h, temp, park, route, leaving, exits, tramDemand, tramCap, wait, heatRisk, water, medic };
+  // participant buses: ~300 arrive 07–12; 2028 = Excel, delays chain; PODI = drop-off slots re-assigned by GPS ETA
+  const busesNow = Math.round(300 * bell(h, 9.5, 1.3) / 3.3);
+  const busOnTime = podi ? Math.round(93 - 4 * bell(h, 10, 0.8)) : Math.round(Math.max(35, 85 - 45 * Math.min(1, Math.max(0, (h - 8) / 3))));
+  const busWaiting = h < 13 ? (podi ? Math.round(busesNow * 0.04) : Math.round(busesNow * 0.35)) : 0;
+  const doubleBookings = podi ? 0 : 7;
+  const lodging = podi ? 91 : 108;
+  return { h, temp, park, route, leaving, exits, tramDemand, tramCap, wait, heatRisk, water, medic, busesNow, busOnTime, busWaiting, doubleBookings, lodging };
 }
 
 function alerts(s, mode) {
@@ -46,9 +52,9 @@ function alerts(s, mode) {
   }
   if (s.wait > 20) out.push(["red", `Tramvaja gaidīšana ~${s.wait} min`, podi ? "+4 tramvaji līnijā 11, laiž no depo 30 min pirms beigām." : "Papildu reisi bija ieplānoti pēc Excel, nevis pēc pieprasījuma."]);
   else if (s.tramCap > s.tramDemand * 1.6 && s.h > 10) out.push(["amber", "Tramvaji brauc pustukši", podi ? "Pārceļam 2 vagonus uz līniju, kur pieprasījums aug." : "Tukši vagoni vienā vietā, rindas citā."]);
-  if (s.heatRisk >= 60) out.push(["red", `Karstuma risks ${s.heatRisk}/100 (${s.temp.toFixed(1)} °C)`, podi ? "Mobilās brigādes uz gājiena maršrutu; koru vadītājiem paziņojums “dzert, ēnā”." : "Mediķi stāv pēc vecās kartes pie estrādes."]);
-  if (s.water < 30) out.push(["red", `Ūdens krājums ${Math.round(s.water)} %`, podi ? "Loģistika ved ūdeni." : "Ūdens punkti tukši; nākamā piegāde nav plānota."]);
-  else if (s.water < 50 && podi) out.push(["amber", `Ūdens krājums ${Math.round(s.water)} %`, "Piegāde ieplānota pēc patēriņa prognozes (30 min)."]);
+  if (s.busWaiting > 5) out.push(["red", `${s.busWaiting} dalībnieku autobusi gaida izkāpšanai`, podi ? "Pārliekam kavētājus uz brīviem slotiem Kokneses pr. un Ezermalas ielā; šoferiem SMS ar jauno vietu." : "Izkāpšanas vietas sastrēgst, nobīde iet pa ķēdi uz visu dienas grafiku."]);
+  else if (s.busesNow > 20 && podi) out.push(["amber", `${s.busesNow} autobusi tuvojas`, `${s.busOnTime} % savā slotā; 3 kavējas >15 min, sloti pārlikti automātiski.`]);
+  if (s.doubleBookings) out.push(["red", `${s.doubleBookings} dubultrezervācijas naktsmītnēs`, "2028: grupas uzzina, ierodoties pilnā sporta zālē."]);
   if (!out.length) out.push(["green", "Viss normā", "Nekas nav jādara. Rādītāji tiek saglabāti pierādījumam domei."]);
   return out;
 }
@@ -87,10 +93,10 @@ function render() {
     ["Gājienā", `${fmtN(s.route)}`, "operatora zonas"],
     ["Izeju max slodze", `${maxExit} %`, maxExit >= 80 ? "bīstami" : "normā", loadColor(maxExit)],
     ["Gaidīšana pieturā", `${s.wait} min`, `jauda ${fmtN(s.tramCap)} / pieprasījums ${fmtN(s.tramDemand)}`, s.wait > 20 ? "#c8312b" : "#2e8b57"],
-    ["Karstuma risks", `${s.heatRisk}/100`, `${s.temp.toFixed(1)} °C`, s.heatRisk >= 60 ? "#c8312b" : s.heatRisk >= 35 ? "#f0a020" : "#2e8b57"],
-    ["Ūdens krājums", `${Math.round(s.water)} %`, "punkti A un B", s.water < 30 ? "#c8312b" : "#2e8b57"],
-    ["Mediķu ierašanās", `${s.medic} min`, "gājiena maršrutā", s.medic > 8 ? "#c8312b" : "#2e8b57"],
-    ["Paziņojums sasniedz", mode === "podi" ? "92 % / 4 min" : "~50 % / skaļruņi", "apraide + ekrāni"],
+    ["Autobusi savā slotā", `${s.busOnTime} %`, `${s.busesNow} autobusi tuvojas`, s.busOnTime < 80 ? "#c8312b" : "#2e8b57"],
+    ["Autobusi gaida >10 min", `${s.busWaiting}`, "izkāpšanas vietās", s.busWaiting > 5 ? "#c8312b" : "#2e8b57"],
+    ["Naktsmītnes: konflikti", `${s.doubleBookings}`, "dubultrezervācijas", s.doubleBookings ? "#c8312b" : "#2e8b57"],
+    ["Naktsmītņu noslodze", `${s.lodging} %`, "šonakt, 142 telpas", s.lodging > 95 ? "#f0a020" : "#2e8b57"],
   ];
   $("#kpis").innerHTML = kpi.map(([l, v, sub, c]) => `<div class="kpi" style="${c ? `border-left-color:${c}` : ""}"><span>${l}</span><b>${v}</b><small>${esc(sub)}</small></div>`).join("");
   $("#alerts").innerHTML = alerts(s, mode).map(([lvl, t, a]) => `<div class="alert ${lvl}"><b>${esc(t)}</b><p>→ ${esc(a)}</p></div>`).join("");
@@ -110,7 +116,7 @@ function renderStatic() {
   $("#schema-ver").textContent = P.schemaVersion;
   const total = P.budget.reduce((a, [, v]) => a + v, 0);
   $("#schema").innerHTML = `
-    <p class="lead"><b>Mēra solījums:</b> “${esc(P.promise)}” Viens “kur ir cilvēki” slānis (A) baro trīs lēmumus svētku dienā (B, C, D) un pēc svētkiem dod pierādījumu.</p>
+    <p class="lead"><b>Mēra solījums:</b> “${esc(P.promise)}” <b>Fokuss:</b> ${esc(P.focus)} Viens PODI DWH un dispečeru panelis visām trim; bez personas datiem.</p>
     <table class="schema"><thead><tr><th>Problēma</th>${P.columns.map((c) => `<th>${c}</th>`).join("")}</tr></thead>
     <tbody>${P.rows.map((r) => `<tr><td class="rowname">${esc(r.name)}<small>${esc(r.tag)}</small></td>${r.cells.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <div class="budget"><b>Budžets ${fmtN(total)} €:</b> ${P.budget.map(([k, v]) => `${esc(k)} ${v / 1000}k`).join(" · ")}</div>
@@ -123,7 +129,7 @@ function renderStatic() {
     <h2>Uzdevums</h2>
     <p class="lead"><b>Mēra solījums:</b> “${esc(P.promise)}”</p>
     <p>PODI darba grupa: <b>50 000 €</b> un <b>3 mēneši</b>. Izvēlēties 3–4 problēmas no 10 un pamatot. Vērtē: lēmumu pamatotību un ekonomisko efektivitāti.</p>
-    <p>Iesniedzam: Shēma v1, Shēma v2 (pēc incidentiem), Slaids domei, vienlapis.</p>
+    <p><b>Mūsu fokuss:</b> ${esc(P.focus)}</p><p>Iesniedzam: Shēma v1 (iesniegta), Shēma v2 (pēc incidentiem), Slaids domei, vienlapis. Pilsētas atbildes: cilne “Incidenti”.</p>
     <p>Komandas panelis: <a href="https://3-64-64-72.sslip.io/t/uvfwd7" target="_blank" rel="noreferrer">3-64-64-72.sslip.io/t/uvfwd7</a> · Repo: <code>sarkanmagij/hack-lmt-dziesmu-svetki</code> (docs/uzdevums.md, docs/plans.md)</p>
     <img src="docs/paraugs.png" alt="Paraugs" style="max-width:100%;border:1px solid #ccc">`;
 }
