@@ -89,8 +89,8 @@ function render() {
 
   const maxExit = Math.max(...Object.values(s.exits));
   const kpi = [
-    ["Mežaparkā tagad", `${fmtN(s.park)}`, "±12 % (operators + vārti)"],
-    ["Gājienā", `${fmtN(s.route)}`, "operatora zonas"],
+    ["Mežaparkā tagad", `${fmtN(s.park)}`, "±10 % (izeju skaitītāji + e-taloni)"],
+    ["Gājienā", `${fmtN(s.route)}`, "maršruta skaitītāji"],
     ["Izeju max slodze", `${maxExit} %`, maxExit >= 80 ? "bīstami" : "normā", loadColor(maxExit)],
     ["Gaidīšana pieturā", `${s.wait} min`, `jauda ${fmtN(s.tramCap)} / pieprasījums ${fmtN(s.tramDemand)}`, s.wait > 20 ? "#c8312b" : "#2e8b57"],
     ["Autobusi savā slotā", `${s.busOnTime} %`, `${s.busesNow} autobusi tuvojas`, s.busOnTime < 80 ? "#c8312b" : "#2e8b57"],

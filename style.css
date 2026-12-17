@@ -36,3 +36,11 @@ details { background:#fff; border: 1px solid var(--line); padding: 10px 14px; ma
 .msg p { margin: 4px 0 0; white-space: pre-wrap; }
 @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } #map { height: 420px; } }
 @media print { .top, .tabs, .row-between button { display:none; } main { padding: 0; } @page { size: A3 landscape; margin: 10mm; } }
+
+.facts { display:grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+.chart { width: 100%; max-width: 980px; background: #fff; border: 1px solid var(--line); }
+.legend { display:flex; gap: 16px; font-size: 13px; margin: 4px 0 10px; } .legend i { display:inline-block; width: 14px; height: 4px; margin-right: 6px; vertical-align: middle; }
+.bars { display:flex; align-items:flex-end; gap: 3px; height: 160px; background:#fff; border:1px solid var(--line); padding: 6px 6px 18px; max-width: 980px; }
+.bars div { flex: 1; background: #1f4fd1; position: relative; } .bars div.fest { background: #c8312b; }
+.bars span { position:absolute; bottom: -16px; left: 0; right: 0; text-align:center; font-size: 10px; }
+@media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; } }

@@ -17,6 +17,7 @@
 <nav class="tabs">
   <a href="#centrs" data-tab="centrs">Vadības centrs</a>
   <a href="#incidenti" data-tab="incidenti">Incidenti <span id="inc-count" class="pill" hidden></span></a>
+  <a href="#dati" data-tab="dati">Dati (data.gov.lv)</a>
   <a href="#shema" data-tab="shema">Shēma</a>
   <a href="#jautajumi" data-tab="jautajumi">Žūrijas jautājumi</a>
   <a href="#pieradijums" data-tab="pieradijums">Pierādījums domei</a>
@@ -51,6 +52,12 @@
   <div id="messages"></div>
 </section>
 
+<section id="tab-dati" class="tab" hidden>
+  <h2>Īstie atvērtie dati (data.gov.lv → Supabase)</h2>
+  <p class="muted">Rīgas satiksme e-talonu validācijas 07/2023 (XXVII Dziesmu un deju svētki, noslēguma koncerts Mežaparkā 8. jūlijā), RS GTFS 11/2026, Rīgas domes IKSD iestāžu teritorijas. Tabulas <code>podi_*</code>, ielādes skripti <code>scripts/</code>.</p>
+  <div id="dati"><p class="muted">Ielādē…</p></div>
+</section>
+
 <section id="tab-shema" class="tab" hidden>
   <div class="row-between"><h2>Shēma <span id="schema-ver"></span></h2><button class="btn" onclick="window.print()">Drukāt / PDF</button></div>
   <div id="schema"></div>
@@ -74,5 +81,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script src="opendata.js"></script>
 </body>
 </html>
