@@ -44,3 +44,5 @@ details { background:#fff; border: 1px solid var(--line); padding: 10px 14px; ma
 .bars div { flex: 1; background: #1f4fd1; position: relative; } .bars div.fest { background: #c8312b; }
 .bars span { position:absolute; bottom: -16px; left: 0; right: 0; text-align:center; font-size: 10px; }
 @media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; } }
+
+.tabs a.present { margin-left:auto; background: var(--yellow); border: 2px solid var(--ink); border-bottom: 0; }

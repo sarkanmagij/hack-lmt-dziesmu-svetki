@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Šķēres · prezentācija domei</title><meta name="robots" content="noindex">
+<style>
+:root{--ink:#1d1b18;--paper:#f7f4ee;--red:#c8312b;--blue:#1f4fd1;--yellow:#ffd23f;--green:#2e8b57}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#222;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
+.deck{height:100%;display:flex;align-items:center;justify-content:center}
+.slide{width:min(100vw,177.78vh);aspect-ratio:16/9;background:var(--paper);position:absolute;padding:5.5% 6%;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+.slide h1{font-size:clamp(20px,4.6vw,64px);line-height:1.03;margin:0 0 .4em;letter-spacing:-.02em}
+.slide h2{font-size:clamp(16px,3vw,44px);margin:0 0 .5em;letter-spacing:-.01em}
+.slide p,.slide li{font-size:clamp(11px,1.55vw,22px);line-height:1.4}
+.kicker{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:clamp(9px,1vw,14px);color:var(--red);margin-bottom:.6em}
+.foot{position:absolute;bottom:3.5%;left:6%;right:6%;display:flex;justify-content:space-between;font-size:clamp(8px,.9vw,13px);color:#777}
+.cols{display:grid;gap:2.2%;flex:1}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}
+.card{background:#fff;border:2px solid var(--ink);padding:5% 6%}
+.card h3{margin:0 0 .3em;font-size:clamp(13px,1.9vw,28px)}
+.tag{display:inline-block;background:var(--yellow);font-weight:800;padding:.1em .45em;font-size:clamp(9px,1.1vw,16px);margin-bottom:.5em}
+.big{font-size:clamp(28px,6vw,92px);font-weight:900;line-height:1;letter-spacing:-.03em}
+.red{color:var(--red)}.blue{color:var(--blue)}.green{color:var(--green)}
+.title{background:var(--ink);color:#fff}.title .kicker{color:var(--yellow)}.title .foot{color:#aaa}
+.quote{border-left:8px solid var(--yellow);padding-left:3%;font-size:clamp(13px,2.1vw,30px)!important;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:clamp(10px,1.35vw,19px)}td,th{border-bottom:2px solid var(--ink);padding:.45em .5em;text-align:left;vertical-align:top}th{background:var(--ink);color:#fff}
+.flow{display:flex;gap:1%;align-items:stretch;margin:3% 0}.flow div{flex:1;background:#fff;border:2px solid var(--ink);padding:2% 1.5%;font-size:clamp(9px,1.2vw,17px)}.flow b{display:block;font-size:clamp(10px,1.4vw,20px);margin-bottom:.3em}
+.flow div:nth-child(odd){background:#fff8d9}
+.bar{display:flex;height:9%;margin:2% 0 3%;border:2px solid var(--ink)}.bar span{display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:clamp(9px,1.1vw,16px);border-right:2px solid var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2%}.steps .card p{margin:.3em 0}
+.nav{position:fixed;bottom:12px;right:16px;display:flex;gap:6px;z-index:9}.nav button{font:700 14px Inter,sans-serif;background:var(--yellow);border:2px solid var(--ink);padding:6px 12px;cursor:pointer}
+.counter{position:fixed;bottom:16px;left:16px;color:#bbb;font:600 13px Inter,sans-serif;z-index:9}
+@media print{@page{size:1600px 900px;margin:0}html,body{background:#fff;height:auto}.deck{display:block}.slide{display:flex!important;position:relative;width:1600px;height:900px;page-break-after:always;break-after:page}.nav,.counter{display:none}
+ .slide h1{font-size:64px}.slide h2{font-size:44px}.slide p,.slide li{font-size:22px}.kicker{font-size:14px}.foot{font-size:13px}.card h3{font-size:28px}.tag{font-size:16px}.big{font-size:92px}.quote{font-size:30px!important}table{font-size:19px}.flow div{font-size:17px}.flow b{font-size:20px}.bar span{font-size:16px}}
+</style></head><body>
+<div class="deck" id="deck"></div>
+<div class="counter" id="counter"></div>
+<div class="nav"><button id="prev">←</button><button id="next">→</button></div>
+<script src="data.js"></script>
+<script>
+const P = window.PODI, n = (x) => x.toLocaleString("lv-LV");
+const total = P.budget.reduce((a, [, v]) => a + v, 0);
+const colors = ["#1f4fd1","#2b5fe0","#c8312b","#e0453f","#1d1b18","#5a554d","#2e8b57","#8a8170"];
+const foot = (i) => `<div class="foot"><span>✂️ Šķēres · PODI · Dziesmu un deju svētki 2033</span><span>${i}</span></div>`;
+const slides = [
+`<section class="slide title"><div class="kicker">Komanda Šķēres · PODI darba grupa</div>
+ <h1>Uz svētkiem un mājās.<br>Droši. Pierādāmi.</h1>
+ <p class="quote">“${P.promise}”</p>
+ <p style="margin-top:auto">50 000 € · 3 mēneši · 3 problēmas</p></section>`,
+`<section class="slide"><div class="kicker">1 · Kas notika 2028</div><h2>Trīs vietas, kur cilvēks palika bez palīdzības</h2>
+ <div class="cols c3">
+ <div class="card"><span class="tag">#5</span><h3>Atbraucot</h3><p>~300 dalībnieku autobusi apmaldījās: laiki Excel tabulā, izkāpšanas vietas sastrēga.</p></div>
+ <div class="card"><span class="tag">#8</span><h3>Pārnakšņojot</h3><p>3 nesavienotas sistēmas. Skolas rezervētas divreiz.</p></div>
+ <div class="card"><span class="tag">#1 + #4</span><h3>Dodoties mājās</h3><p>60 000 cilvēku pie izejām vienlaikus, satiksme paralizēta. Tramvaji tukši vai pārpildīti, 2 h rindas. Lidostā nav taksometru.</p></div>
+ </div>${foot(2)}</section>`,
+`<section class="slide"><div class="kicker">2 · Ko izvēlējāmies un kāpēc</div><h2>Viens cilvēka ceļš: atbraukt → pārnakšņot → tikt mājās</h2>
+ <div class="cols c2"><div class="card"><h3 class="green">Ņemam</h3>
+ <p><b>A.</b> Tramvaji un iziešana no Mežaparka<br><b>B.</b> Dalībnieku autobusi<br><b>C.</b> Naktsmītnes</p>
+ <p>Visas trīs atrisina viens PODI datu slānis un viens dispečeru panelis. Lēmumu pieņem PODI dispečeri (pilsētas atbilde).</p></div>
+ <div class="card"><h3 class="red">Neņemam</h3>${P.notDoing.map(([k, w]) => `<p style="margin:.2em 0"><b>${k}</b>: ${w}</p>`).join("")}</div></div>${foot(3)}</section>`,
+`<section class="slide"><div class="kicker">3 · Ko jau rāda īstie dati (data.gov.lv)</div><h2>2023. gada noslēguma koncerts, tramvajs 11</h2>
+ <div class="cols c3"><div class="card"><div class="big red">×3,5</div><p>validāciju dienā: 21 392 pret 6 149 parastā sestdienā</p></div>
+ <div class="card"><div class="big red">×4,6</div><p>15 minūšu maksimums: 908 pret 197</p></div>
+ <div class="card"><div class="big blue">~200</div><p>validāciju ik 15 min <b>pēc</b> koncerta, kad ārā plūst desmitiem tūkstošu. Pūlī validē tikai daļa, tāpēc ar e-taloniem vien drūzmu neredz.</p></div></div>
+ <p><b>Secinājums:</b> vajag izeju skaitītājus. Esošie skaita tikai ienākošos, e-taloni pieejami tikai vēsturiski, tramvaju GPS ieviešana prasa 3 gadus.</p>${foot(4)}</section>`,
+...P.rows.map((r, k) => `<section class="slide"><div class="kicker">${4 + k} · Risinājums ${r.name.slice(0, 1)}</div><h2>${r.name.slice(3)} <span class="tag">${r.tag}</span></h2>
+ <div class="flow">${P.columns.map((c, i) => `<div><b>${c.slice(2)}</b>${r.cells[i]}</div>`).join("")}</div>${foot(5 + k)}</section>`),
+`<section class="slide"><div class="kicker">7 · Budžets</div><h2>${n(total)} € tikai tehnoloģijām un datiem (algas sedz pilsēta)</h2>
+ <div class="bar">${P.budget.map(([k, v], i) => `<span style="flex:${v};background:${colors[i % colors.length]}">${v / 1000}k</span>`).join("")}</div>
+ <table>${P.budget.map(([k, v], i) => `<tr><td><span style="display:inline-block;width:.8em;height:.8em;background:${colors[i % colors.length]};margin-right:.5em"></span>${k}</td><td style="text-align:right"><b>${n(v)} €</b></td></tr>`).join("")}</table>${foot(8)}</section>`,
+`<section class="slide"><div class="kicker">8 · Kā pierādīsim domei</div><h2>Mēram procesu pret 2028, ne tikai incidentus</h2>
+ <table><tr><th>Rādītājs</th><th>2028</th><th>Mērķis</th><th>Avots</th></tr>${P.proof.map((r) => `<tr><td><b>${r[0]}</b></td><td class="red">${r[1]}</td><td class="green"><b>${r[2]}</b></td><td>${r[3]}</td></tr>`).join("")}</table>${foot(9)}</section>`,
+`<section class="slide"><div class="kicker">9 · Ko testētu vispirms</div><h2>3 mēneši, 3 testi, skaidri apstāšanās kritēriji</h2>
+ <div class="steps"><div class="card"><span class="tag">1. mēnesis</span><h3>Naktsmītņu reģistrs</h3><p>Importējam 3 sistēmas, skaitām konfliktus. Ja tos nevar atrisināt automātiski, nepalaižam.</p><p>Autobusu tiešsaistes forma Excel vietā.</p></div>
+ <div class="card"><span class="tag">2. mēnesis</span><h3>Skaitītāji + prognoze</h3><p>Rīgas maratonā izeju skaitītāji un 30/60 min prognoze. Apstājamies, ja kļūda >30 %.</p></div>
+ <div class="card"><span class="tag">3. mēnesis</span><h3>Ģenerālmēģinājums</h3><p>20 autobusi ar slotiem un GPS saiti (apstājamies, ja <70 % ierodas slotā). Pilns dispečeru panelis.</p></div></div>
+ <p><b>DPO:</b> nekādu operatoru datu un personas ID. Šofera tālrunis tikai svētku dienās, ar piekrišanu, pēc tam dzēsts.</p>${foot(10)}</section>`,
+`<section class="slide title"><div class="kicker">Lūgums domei</div><h1>Apstipriniet 50 000 €<br>un 3 testus.</h1>
+ <p class="quote">Pēc svētkiem jūs saņemsiet nevis “viss bija labi”, bet 6 skaitļus pret 2028.</p>
+ <p style="margin-top:auto">Demo: skeres-podi.vercel.app · ✂️ Šķēres</p></section>`,
+];
+const deck = document.getElementById("deck");
+deck.innerHTML = slides.join("");
+const all = [...deck.querySelectorAll(".slide")];
+let i = Math.max(0, Math.min(all.length - 1, (+location.hash.slice(1) || 1) - 1));
+const show = () => { all.forEach((s, k) => s.classList.toggle("on", k === i)); document.getElementById("counter").textContent = `${i + 1} / ${all.length} · ← →`; history.replaceState(null, "", `#${i + 1}`); };
+const go = (d) => { i = Math.max(0, Math.min(all.length - 1, i + d)); show(); };
+document.getElementById("prev").onclick = () => go(-1); document.getElementById("next").onclick = () => go(1);
+addEventListener("keydown", (e) => { if (["ArrowRight", "PageDown", " "].includes(e.key)) go(1); if (["ArrowLeft", "PageUp"].includes(e.key)) go(-1); });
+deck.addEventListener("click", (e) => { if (!e.target.closest("button")) go(e.clientX > innerWidth / 2 ? 1 : -1); });
+show();
+</script></body></html>

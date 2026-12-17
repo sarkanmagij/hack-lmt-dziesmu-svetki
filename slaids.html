@@ -1,0 +1,22 @@
+<!doctype html><html lang="lv"><head><meta charset="utf-8"><title>Šķēres · slaids domei</title><meta name="robots" content="noindex">
+<style>
+@page{size:1600px 900px;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:#1d1b18;background:#ddd}
+.s{width:1600px;height:900px;background:#f7f4ee;padding:44px 52px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:18px;margin:auto}
+.h{grid-column:1/4;display:flex;justify-content:space-between;align-items:end;border-bottom:4px solid #1d1b18;padding-bottom:12px}
+.h h1{margin:0;font-size:40px;letter-spacing:-.02em}.h p{margin:4px 0 0;font-size:17px;max-width:1000px}.h .t{font-weight:900;background:#ffd23f;padding:6px 12px;font-size:20px}
+.b{background:#fff;border:2px solid #1d1b18;padding:14px 16px;font-size:15.5px;line-height:1.38;overflow:hidden}
+.b h2{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:#c8312b}.b p{margin:0 0 6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}td{border-bottom:1px solid #ccc;padding:4px 2px;vertical-align:top}
+.bar{display:flex;height:22px;border:2px solid #1d1b18;margin:4px 0 8px}.bar span{color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+</style></head><body><div class="s" id="s"></div>
+<script src="data.js"></script><script>
+const P=window.PODI,n=x=>x.toLocaleString("lv-LV"),C=["#1f4fd1","#2b5fe0","#c8312b","#e0453f","#1d1b18","#5a554d","#2e8b57","#8a8170"];
+document.getElementById("s").innerHTML=`
+<div class="h"><div><h1>✂️ Šķēres · Uz svētkiem un mājās. Droši. Pierādāmi.</h1><p>“${P.promise}”</p></div><div class="t">50 000 € · 3 mēn.</div></div>
+<div class="b"><h2>Ko risinām</h2>${P.rows.map(r=>`<p><b>${r.name}</b> (${r.tag}): ${r.summary}.</p>`).join("")}<p>Viens PODI DWH + dispečeru panelis visām trim. Bez operatoru un personas datiem.</p></div>
+<div class="b"><h2>Ko apzināti neņemam</h2>${P.notDoing.map(([k,w])=>`<p><b>${k}</b>: ${w}</p>`).join("")}</div>
+<div class="b"><h2>Budžets</h2><div class="bar">${P.budget.map(([k,v],i)=>`<span style="flex:${v};background:${C[i]}">${v/1000}k</span>`).join("")}</div><table>${P.budget.map(([k,v],i)=>`<tr><td><span style="display:inline-block;width:10px;height:10px;background:${C[i]};margin-right:6px"></span>${k}</td><td style="text-align:right"><b>${v/1000}k</b></td></tr>`).join("")}</table></div>
+<div class="b"><h2>KPI un kā pierādīsim (pret 2028)</h2><table>${P.proof.map(r=>`<tr><td>${r[0]}</td><td style="color:#2e8b57;white-space:nowrap"><b>${r[2]}</b></td></tr>`).join("")}</table><p style="margin-top:8px">Visi rādītāji tiek ierakstīti automātiski; pēc svētkiem domei 6 skaitļi pret 2028.</p></div>
+<div class="b"><h2>Ko testētu vispirms</h2><p><b>1. mēn.</b> Naktsmītņu reģistrs: importējam 3 sistēmas, skaitām konfliktus. Autobusu forma Excel vietā.</p><p><b>2. mēn.</b> Rīgas maratons: izeju skaitītāji + 30/60 min prognoze (stop, ja kļūda >30 %).</p><p><b>3. mēn.</b> Ģenerālmēģinājums: 20 autobusi ar slotiem (stop, ja <70 % slotā), pilns panelis.</p></div>
+<div class="b"><h2>Pierādījums jau tagad</h2><p>data.gov.lv, 2023. gada noslēguma koncerts: tramvajā 11 <b>×3,5</b> validāciju dienā un <b>×4,6</b> 15 min maksimumā pret parastu sestdienu.</p><p>Pēc koncerta tikai ~200 validāciju / 15 min: pūlis e-taloniem nav redzams → vajag izeju skaitītājus.</p><p>Demo: skeres-podi.vercel.app</p></div>`;
+</script></body></html>
