@@ -11,7 +11,7 @@ window.PODI = {
     "name": "A. Tramvaji un iziešana no Mežaparka",
     "tag": "#4 + #1",
     "cells": [
-      "Izeju skaitītāji (jauni, noma: esošie skaita tikai ienākošos); svētku programma (beigu laiki); RS GTFS grafiks un vagonu jauda; e-talonu validācijas 2023 (vēsturiski, data.gov.lv: tramvajā 11 noslēguma dienā ×3,5, maksimums ×4,6); stjuartu atskaites pieturās",
+      "Izeju skaitītāji (jauni, noma: esošie skaita tikai ienākošos); svētku programma (beigu laiki); RS GTFS grafiks un vagonu jauda; e-talonu validācijas 2023 (vēsturiski, data.gov.lv: tramvajā 11 noslēguma dienā ×3,5, maksimums ×4,6); stjuartu anonīma skaitīšana pieturās ar planšeti (DPS: drīkst)",
       "Izeju un pieturu skaitītāji ik 1–5 min; programma pēc izmaiņām; GTFS un vēsturiskās validācijas vienreiz (reāllaikā e-taloni nav pieejami, RS GPS ieviešana prasa 3 gadus)",
       "PODI DWH (Postgres): skaitītāju straume → 15 min agregāti; 2023. gada validācijas kā prognozes bāze",
       "Prognoze: cik cilvēku izies pēc 30/60 min (programma + ienākušo skaits − iznākušo skaits); pieprasījums pret GTFS jaudu pa pieturām; izeju slodze",
@@ -25,12 +25,12 @@ window.PODI = {
     "name": "B. Dalībnieku autobusi",
     "tag": "#5",
     "cells": [
-      "Esošā dalībnieku reģistrācijas lietotne (kolektīvs, novads, cilvēku skaits, mītne, uzstāšanās laiks); pārvadātāju pieteikumi (auto nr., izbraukšana); šoferu darba telefonu atrašanās vieta (ar pārvadātāja vienošanos); izkāpšanas vietas (katrā 2 autobusi)",
+      "Esošā dalībnieku reģistrācijas lietotne (kolektīvs, novads, cilvēku skaits, mītne, uzstāšanās laiks); pārvadātāju pieteikumi (auto nr., izbraukšana); šoferu darba telefonu atrašanās vieta (ar pārvadātāja vienošanos); izkāpšanas vietas (katrā 2 autobusi, apstiprina RS); autobusu stāvvieta Mežaparkā pie estrādes",
       "Tiešsaistes forma Excel vietā; GPS ik 1 min; izkāpšanas vietu statuss no stjuartiem (app)",
       "PODI DWH: autobuss × reiss × izkāpšanas laiks (slots)",
       "Izkāpšanas laiku rezervācija: vieta × 10 min × 2 autobusi; ETA no GPS; kavētāju pārvirzīšana uz brīvu vietu (pilsēta atļauj pārplānot), pirms veidojas ķēdes nobīde",
       "Autobusi, kas izkāpj savā slotā %; vidējā nobīde no grafika; autobusi, kas gaida >10 min; kolektīvi, kas nokavē uzstāšanos (mērķis 0)",
-      "PODI dispečers pārdala slotus; šoferis saņem SMS/saiti ar vietu un laiku; stjuarti izkāpšanas vietās",
+      "PODI dispečers pārdala slotus; šoferis saņem SMS/saiti ar vietu un laiku; pēc izkāpšanas autobuss gaida stāvvietā pie estrādes, nevis uz ielas; stjuarti izkāpšanas vietās",
       "Datu īpašnieks: svētku organizators. GPS tikai ar pārvadātāja vienošanos un darba telefoniem, tikai svētku dienās. Integrējam esošajā dalībnieku lietotnē, nevis būvējam jaunu. Ja GPS krīt: zvans šoferim + stjuartu atzīmes"
     ]
   },
@@ -42,9 +42,9 @@ window.PODI = {
       "3 esošās rezervāciju sistēmas (iepirkuma uzvarētāju, eksports CSV/API); telpu atļautā ietilpība pēc ugunsdrošības prasībām (pilsētai ir); izglītības iestāžu teritorijas (data.gov.lv); dalībnieku reģistrs (grupas lielums)",
       "Vienreizēja ielāde + nakts sinhronizācija no 3 sistēmām; jaunas rezervācijas tikai caur vienu API",
       "Viena galvenā tabula “telpa × nakts” ar unikalitātes ierobežojumu (dubultrezervācija nav iespējama)",
-      "Dublikātu un konfliktu atrašana starp sistēmām; ietilpība pret grupas lielumu; attālums līdz Mežaparkam un tramvajam",
+      "Dublikātu un konfliktu atrašana starp sistēmām; ietilpība = platība m² / 4 m² uz cilvēku (mēra norāde), ja nav ugunsdrošības skaitļa; grupas lielums pret ietilpību; attālums līdz Mežaparkam un tramvajam",
       "Dubultrezervācijas (mērķis 0); grupas ar apstiprinātu vietu 14 d pirms svētkiem (100 %); noslodze %; grupas, kas ierodas pilnā zālē (0)",
-      "Naktsmītņu koordinators; grupa saņem apstiprinājumu ar adresi; reģistrēšanās ar QR atjauno noslodzi",
+      "Naktsmītņu koordinators; grupa saņem apstiprinājumu ar adresi; ierodoties grupa piesakās ar QR kodu uz kolektīva kartes (DPS: drīkst), un noslodze atjaunojas",
       "Viens īpašnieks: PODI naktsmītņu koordinators. Pilsēta nosaka datumu, no kura jaunas rezervācijas pieņem tikai vienotajā reģistrā. Tikai grupu līmeņa dati. Ja API nestrādā: katru vakaru izdrukāts saraksts"
     ]
   }
@@ -80,7 +80,7 @@ window.PODI = {
     "personas dati, augsts DPO risks"
   ]
 ],
-  cityLog: [["Satiksmes departaments", "Dati ir, daļa publiski data.gov.lv; PODI algas sedz pilsēta, 50k ir papildus", "Budžetā tikai tehnoloģijas un dati; ielādējām data.gov.lv datus"], ["Datu aizsardzības speciālists", "Šūnu apraide/operatoru dati: “are you sure… paies laiks”", "Atteicāmies no operatoru datiem; tikai agregāti un grupu dati"], ["Satiksmes departaments", "Vārtu skaitītāji skaita tikai ienākošos; e-taloni tikai vēsturiski; tramvaju GPS ieviešana 3 gadi", "Jauni izeju un pieturu skaitītāji; papildu tramvaji pēc prognozes, nevis GPS"], ["Datu aizsardzības speciālists", "Autobusus var pārplānot; vietā 2 autobusi; GPS ar pārvadātāja vienošanos un darba telefoniem", "Sloti “vieta × 10 min × 2 autobusi”; GPS tikai ar vienošanos"], ["Mērs", "3 sistēmas: meklējiet iepirkuma uzvarētājus; pilsēta var noteikt vienoto reģistru; ietilpība ir zināma", "Vienotais reģistrs no noteikta datuma; ietilpība pēc ugunsdrošības prasībām"], ["Festivāla organizators", "Cilvēki neies projām dziesmu laikā; programmas pagarinājums “jo mazāk, jo labāk”", "Sektoru izlaišana ar stjuartiem bez programmas pagarināšanas"]],
+  cityLog: [["Satiksmes departaments", "Dati ir, daļa publiski data.gov.lv; PODI algas sedz pilsēta, 50k ir papildus", "Budžetā tikai tehnoloģijas un dati; ielādējām data.gov.lv datus"], ["Datu aizsardzības speciālists", "Šūnu apraide/operatoru dati: “are you sure… paies laiks”", "Atteicāmies no operatoru datiem; tikai agregāti un grupu dati"], ["Satiksmes departaments", "Vārtu skaitītāji skaita tikai ienākošos; e-taloni tikai vēsturiski; tramvaju GPS ieviešana 3 gadi", "Jauni izeju un pieturu skaitītāji; papildu tramvaji pēc prognozes, nevis GPS"], ["Datu aizsardzības speciālists", "Autobusus var pārplānot; vietā 2 autobusi; GPS ar pārvadātāja vienošanos un darba telefoniem", "Sloti “vieta × 10 min × 2 autobusi”; GPS tikai ar vienošanos"], ["Mērs", "3 sistēmas: meklējiet iepirkuma uzvarētājus; pilsēta var noteikt vienoto reģistru; ietilpība ir zināma", "Vienotais reģistrs no noteikta datuma; ietilpība pēc ugunsdrošības prasībām"], ["Festivāla organizators", "Cilvēki neies projām dziesmu laikā; programmas pagarinājums “jo mazāk, jo labāk”", "Sektoru izlaišana ar stjuartiem bez programmas pagarināšanas"], ["Satiksmes departaments", "RS apstiprina izkāpšanas vietas; autobusiem ir stāvvieta Mežaparkā pie estrādes", "Pēc izkāpšanas autobusi gaida stāvvietā, nevis uz ielas"], ["Mērs", "Skolām pieņemiet ietilpību pēc m²", "Ietilpība = m² / 4 m² uz cilvēku, ja nav ugunsdrošības skaitļa"], ["Datu aizsardzības speciālists", "Stjuartu anonīma skaitīšana un QR uz kolektīvu kartēm: drīkst", "Stjuartu skaitīšana pieturās (A) un QR reģistrācija naktsmītnēs (C)"]],
   qa: [
   [
     "Kuru lēmumu šie dati maina, kurš to pieņem un cik ātri?",
