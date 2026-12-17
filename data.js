@@ -10,13 +10,13 @@ window.PODI = {
     "name": "A. Tramvaji un iziešana no Mežaparka",
     "tag": "#4 + #1",
     "cells": [
-      "RS tramvaju GPS un vagonu jauda; e-talonu validācijas (data.gov.lv); RS GTFS grafiks (data.gov.lv); Mežaparka vārtu/izeju skaitītāji; svētku programma (beigu laiki); taksometru pieprasījums no lidostas",
-      "GPS ik 30 s; e-taloni un skaitītāji ik 5 min; GTFS un programma pēc izmaiņām",
-      "PODI DWH (Postgres): straumes → 15 min agregāti; 2028. gada dati prognozei",
-      "Prognoze: cik cilvēku izies pēc 30/60 min (programma + skaitītāji); pieprasījums pret jaudu pa līnijām un pieturām; izeju slodze",
-      "Ilgākā gaidīšana pieturā; laiks, līdz Mežaparks iztukšojas; izejas slodze %; pustukšo un pārpildīto reisu daļa",
-      "PODI dispečeri: papildu tramvaji no depo 30 min pirms beigām, vagonu pārvietošana starp līnijām, sektoru izlaišana pa 10 min, ekrāni novirza uz brīvāko izeju",
-      "Datu īpašnieks RS (GPS, e-taloni), PODI (skaitītāji). Bez personas datiem. Ja plūsma apstājas: GTFS grafiks + manuāla skaitīšana. Kontrole: e-taloni pret skaitītājiem"
+      "Izeju skaitītāji (jauni, noma: esošie skaita tikai ienākošos); svētku programma (beigu laiki); RS GTFS grafiks un vagonu jauda; e-talonu validācijas 2023 (vēsturiski, data.gov.lv: tramvajā 11 noslēguma dienā ×3,5, maksimums ×4,6); stjuartu atskaites pieturās",
+      "Izeju un pieturu skaitītāji ik 1–5 min; programma pēc izmaiņām; GTFS un vēsturiskās validācijas vienreiz (reāllaikā e-taloni nav pieejami, RS GPS ieviešana prasa 3 gadus)",
+      "PODI DWH (Postgres): skaitītāju straume → 15 min agregāti; 2023. gada validācijas kā prognozes bāze",
+      "Prognoze: cik cilvēku izies pēc 30/60 min (programma + ienākušo skaits − iznākušo skaits); pieprasījums pret GTFS jaudu pa pieturām; izeju slodze",
+      "Ilgākā gaidīšana pieturā; laiks, līdz Mežaparks iztukšojas; izejas slodze %; cilvēku skaits parkā tagad",
+      "PODI dispečeri: papildu tramvaji no depo 30 min pirms beigām (pēc prognozes, nevis GPS), sektoru izlaišana pa 10 min kopā ar organizatoru, ekrāni novirza uz brīvāko izeju; policija tikai ārkārtas gadījumā",
+      "Skaitītājus kontrolē organizators, PODI saņem datus. Bez personas datiem. Kontrole: ienākušie pret iznākušajiem. Ja skaitītāji krīt: stjuartu skaitīšana + grafiks"
     ]
   },
   {
