@@ -2,6 +2,7 @@
 <html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Šķēres · prezentācija domei</title><meta name="robots" content="noindex">
 <style>
+.slide table.inc td{padding:.25em .5em}
 :root{--ink:#1d1b18;--paper:#f7f4ee;--red:#c8312b;--blue:#1f4fd1;--yellow:#ffd23f;--green:#2e8b57}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#222;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink)}
 .deck{height:100%;display:flex;align-items:center;justify-content:center}
@@ -72,6 +73,8 @@ const slides = [
  <div class="card"><span class="tag">2. mēnesis</span><h3>Skaitītāji + prognoze</h3><p>Rīgas maratonā izeju skaitītāji un 30/60 min prognoze. Apstājamies, ja kļūda > 30 %.</p></div>
  <div class="card"><span class="tag">3. mēnesis</span><h3>Ģenerālmēģinājums</h3><p>20 autobusu ar slotiem un GPS saiti (apstājamies, ja < 70 % ierodas slotā). Pilns dispečeru panelis.</p></div></div>
  <p><b>DAS:</b> nekādu operatoru datu un personas ID. Šofera tālruņa GPS dati tikai svētku dienās, ar piekrišanu, pēc tam tiek dzēsti.</p>${foot(10)}</section>`,
+`<section class="slide"><div class="kicker">10 · Svētku diena: incidenti</div><h2 style="font-size:clamp(14px,2.1vw,30px)">${P.incidentSummary||""}</h2>
+ <div style="columns:2;column-gap:3%;font-size:clamp(9px,1.05vw,15px);line-height:1.3">${(P.v2changes||[]).map((c) => `<p style="margin:0 0 .45em;break-inside:avoid"><b>${c.incident} · ${c.row}</b> <span class="red">+ ${c.text}</span></p>`).join("")}</div>${foot(11)}</section>`,
 `<section class="slide title"><div class="kicker">Lūgums domei</div><h1>Apstipriniet 50 000 €<br>un 3 testus.</h1>
  <p class="quote">Pēc svētkiem jūs saņemsiet nevis „viss bija labi”, bet 6 skaitļus pret 2028. gadu.</p>
  <p style="margin-top:auto">Demo: skeres-podi.vercel.app · ✂️ Šķēres</p></section>`,
