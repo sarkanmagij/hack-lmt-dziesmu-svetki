@@ -8,7 +8,7 @@ window.PODI = {
   // Schema v2 = the v1 schema plus incident-driven changes shown in RED. Never rewrite v1 cells for an incident;
   // append here instead. row: "A" | "B" | "C" | "new" (a new row: give name + all 7 texts in cells), col: 0..6 (1 Avoti .. 7 Pārvaldība),
   // incident: the panel number, e.g. "#3". budgetChanges: [["what", +/-EUR, "#3"]] keep the total at 50 000.
-  v2changes: [],
+  v2changes: [{"row": "A", "col": 0, "text": "RS dispečera paziņojums par līnijas apstāšanos kā avots PODI panelī", "incident": "#7"}, {"row": "A", "col": 5, "text": "Ar RS iepriekš saskaņots aizstājējtransporta plāns (RS autobusi + dalībnieku autobusi no stāvvietas), atsevišķi ekrānu teksti; prognozē jauda mainīga pēc RS ievades", "incident": "#7"}, {"row": "A", "col": 1, "text": "Trauksme par datu straumes pārrāvumu katriem vārtiem; manuālais stjuartu skaits planšetē ievadīts panelī ar kvalitātes atzīmi", "incident": "#4"}, {"row": "A", "col": 6, "text": "Manuāli ievadīts skaits ir atzīmēts kā mazāk precīzs, prognozei plašāks intervāls (±20 %)", "incident": "#4"}],
   budgetChanges: [],
   rows: [
   {
