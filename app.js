@@ -24,7 +24,7 @@ function sim(i, mode, heatPlus) {
   const park = 4000 + 56000 * Math.min(1, Math.max(0, (h - 15) / 4)) * (h < 23 ? 1 : Math.max(0, 1 - (h - 23) / (podi ? 1.1 : 3)));
   const route = 32000 * bell(h, 12, 1.3);
   // leaving after the 23:00 finale: 2028 = everybody at once, PODI = staggered by sectors + redirected
-  const leaving = h >= 23 ? 60000 * (podi ? bell(h, 23.6, 0.35) * 0.55 : bell(h, 23.25, 0.18)) : 0;
+  const leaving = h >= 23 ? (podi ? 12000 * bell(h, 23.7, 0.5) : 60000 * bell(h, 23.25, 0.18)) : 0;
   const share = podi ? { exit1: 0.42, exit2: 0.31, exit3: 0.27 } : { exit1: 0.72, exit2: 0.18, exit3: 0.10 };
   const exits = {};
   for (const z of P.zones.filter((z) => z.kind === "exit")) exits[z.id] = Math.round((100 * leaving * share[z.id]) / z.cap);
