@@ -23,7 +23,7 @@
     try {
       const [tm11, all, sites, stops] = await Promise.all([
         q("podi_validations_15min?select=slot,validations&route=eq.Tm%2011&slot=gte.2023-07-08&slot=lt.2023-07-16&order=slot"),
-        q("podi_validations_15min?select=slot,validations&route=eq.Visi&transport=eq.Tramvajs&slot=gte.2023-07-01&slot=lt.2023-08-01&order=slot&limit=5000"),
+        Promise.all([0, 1000, 2000].map((o) => q(`podi_validations_15min?select=slot,validations&route=eq.Visi&transport=eq.Tramvajs&slot=gte.2023-07-01&slot=lt.2023-08-01&order=slot&limit=1000&offset=${o}`))).then((p) => p.flat()),
         q("podi_lodging_sites?select=name,area_m2,dist_mezaparks_km,lat,lon&order=dist_mezaparks_km&limit=400"),
         q("podi_rs_route_stops?select=seq,direction,podi_rs_stops(name,lat,lon)&route_id=eq.riga_tram_11&direction=eq.0&order=seq"),
       ]);

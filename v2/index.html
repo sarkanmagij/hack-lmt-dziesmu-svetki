@@ -1,0 +1,263 @@
+<!doctype html>
+<!-- type: software · deal: hero centred, nav cards, close word, footer statement, rhythm space, buttons tonal, mark initial, grounds none
+     palette cool-white-slate (an even off-white and a calm teal read as a city service, not a startup), type onest
+     moments: pinned-chapters (#risinajums), counter-rolls (#dati). Built with tasteskill 2.5.1 (github.com/Leonxlnx/taste-skill). -->
+<html lang="lv" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Šķēres: datu dispečeru centrs Dziesmu svētkiem Rīgā</title>
+<meta name="description" content="Komandas Šķēres priekšlikums PODI darba grupai: 50 000 € un 3 mēneši, lai atbraukšana, naktsmītnes un ceļš mājās no Mežaparka strādātu un būtu pierādāmi.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Šķēres: datu dispečeru centrs Dziesmu svētkiem">
+<meta property="og:description" content="Atbraukt, pārnakšņot, tikt mājās. Ar datiem, ko var pierādīt.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✂️%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7f9fa">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f9fa; --p-surface: #ecf0f2; --p-ink: #1f3038; --p-muted: #5d6b72;
+  --p-accent: #0d7480; --p-accent-ink: #ffffff; --p-action: #0d7480; --p-action-ink: #ffffff;
+  --p-inv-bg: #1f3038; --p-inv-surface: #2c3c44; --p-inv-ink: #f7f9fa; --p-inv-muted: #9ea7ab;
+  --p-inv-accent: #f7f9fa; --p-inv-accent-ink: #1f3038; --p-inv-action: #f7f9fa; --p-inv-action-ink: #1f3038;
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<style>
+  /* the dispatcher window in the hero: our own panel as live HTML */
+  .hero__window { background: linear-gradient(#dfe8ec, #eef3f5 70%, #f7f9fa); }
+  .pd { background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px rgb(31 48 56 / .08), 0 30px 60px -30px rgb(31 48 56 / .35); overflow: hidden; font: 400 14px/1.4 var(--font-text); color: var(--p-ink); }
+  .pd__bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #e5ebee; font-size: 13px; color: var(--p-muted); }
+  .pd__bar b { color: var(--p-ink); font-weight: 500; } .pd__bar .sp { flex: 1; }
+  .pd__dots { display: flex; gap: 6px; } .pd__dots i { width: 10px; height: 10px; border-radius: 50%; background: #d5dde1; }
+  .pd__body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; padding: 14px; }
+  .pd__kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-content: start; }
+  .pd__kpi { border: 1px solid #e5ebee; border-radius: 10px; padding: 8px 10px; }
+  .pd__kpi span { display: block; font-size: 12px; color: var(--p-muted); } .pd__kpi b { font-weight: 500; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .pd__alerts { display: grid; gap: 8px; align-content: start; }
+  .pd__alert { border-left: 3px solid var(--p-accent); background: #f2f7f8; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .pd__alert b { font-weight: 500; display: block; }
+  .pd__alert--warn { border-left-color: #c8752b; background: #fbf4ec; }
+  #pilseta .rows p, #izvele .rows p { margin: 0; color: var(--p-muted); }
+  #risinajums .mo-pc__visual img { object-fit: cover; object-position: left top; }
+  .close__word { padding-bottom: .14em; }
+  @media (max-width: 639px) { .pd__body { grid-template-columns: 1fr; } .pd__alerts { display: none; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Uz saturu</a>
+    <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">Š</span>Šķēres</a>
+    <nav class="nav__links" aria-label="Galvenā">
+      <div class="nav__item"><a class="nav__link" href="#risinajums">Risinājums</a></div>
+      <div class="nav__item"><a class="nav__link" href="#dati">Dati</a></div>
+      <div class="nav__item"><a class="nav__link" href="#budzets">Budžets</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pieradijums">Pierādījums</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="../prezentacija.html">Prezentācija v1</a>
+      <a class="btn btn--primary" href="../#centrs">Atvērt demo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Izvēlne"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#izvele"><span>PODI · 50 000 € · 3 mēneši</span><span class="muted">Komanda Šķēres</span></a>
+        <h1 id="hero-h">Datu dispečeru centrs Dziesmu svētkiem</h1>
+        <p class="hero__lead">Lai 2033. gadā 60 000 cilvēku pēc noslēguma koncerta tiktu mājās, ~300 dalībnieku autobusi izkāptu savā laikā un neviena skola nebūtu rezervēta divreiz.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="../#centrs">Atvērt demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#risinajums">Skatīt risinājumu</a></div>
+      </div>
+      <div class="hero__window" role="img" aria-label="PODI dispečeru panelis 23:30: Mežaparkā 34 545 cilvēki, vārtu slodze 60 %, papildu tramvaji jau ceļā">
+        <div class="ly-piece pd" aria-hidden="true">
+          <div class="pd__bar"><span class="pd__dots"><i></i><i></i><i></i></span><span><b>PODI dispečeru panelis</b> · noslēguma koncerts</span><span class="sp"></span><span>23:30 · dati pirms 4 min</span></div>
+          <div class="pd__body">
+            <div class="pd__kpis">
+              <div class="pd__kpi"><span>Mežaparkā tagad</span><b>34 545</b></div>
+              <div class="pd__kpi"><span>Vārtu max slodze</span><b>60 %</b></div>
+              <div class="pd__kpi"><span>Gaidīšana pieturā</span><b>7 min</b></div>
+              <div class="pd__kpi"><span>Autobusi savā slotā</span><b>93 %</b></div>
+            </div>
+            <div class="pd__alerts" data-ly-steps="900">
+              <div class="pd__alert" data-step><b>Vārti 5: izlaižam nākamo grupu</b>Sektori 1A–4A, stjuarti ziņoti</div>
+              <div class="pd__alert pd__alert--warn" data-step><b>Tramvajs 11: pieprasījums aug</b>+4 sastāvi no depo, ierodas 23:45</div>
+              <div class="pd__alert" data-step><b>Autobusi: laika logs 00:15</b>Stāvvieta pie estrādes, 2 vietas brīvas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="2028" aria-labelledby="y2028-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="y2028-h">Kas notika 2028. gadā. <span class="muted">Trīs vietas, kur cilvēks palika bez palīdzības.</span></h2></div>
+      <div class="grid">
+        <article class="card span-4"><p class="t-label muted">#5 · Atbraucot</p><h3>Autobusi pēc Excel tabulas</h3><p>~300 dalībnieku autobusi apmaldījās, izkāpšanas vietas sastrēga, kavēšanās gāja pa ķēdi.</p></article>
+        <article class="card span-4"><p class="t-label muted">#8 · Pārnakšņojot</p><h3>Trīs sistēmas, viena skola</h3><p>Rezervācijas trīs nesavienotās sistēmās, tāpēc skolas tika rezervētas divreiz.</p></article>
+        <article class="card span-4"><p class="t-label muted">#1 un #4 · Dodoties mājās</p><h3>60 000 cilvēku pie izejām</h3><p>Satiksme paralizēta, tramvaji tukši vai pārpildīti, 2 h rindas, lidostā nav taksometru.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="izvele" aria-labelledby="izvele-h">
+    <div class="wrap grid grid--top">
+      <div class="span-6 stack-5">
+        <div class="section-head"><h2 id="izvele-h">Viens cilvēka ceļš. <span class="muted">Atbraukt, pārnakšņot, tikt mājās.</span></h2>
+        <p>Trīs problēmas atrisina viena PODI datu noliktava un viens dispečeru panelis. Lēmumus pieņem PODI dispečeri, kā apstiprināja pilsēta.</p></div>
+        <ul class="rows">
+          <li><span class="rows__name">A · Tramvaji un iziešana</span><p>Izeju skaitītāji pie vārtiem 5–11 un prognoze pēc programmas; papildu tramvaji 30 min pirms beigām, stjuarti izlaiž pa vārtu grupām.</p></li>
+          <li><span class="rows__name">B · Dalībnieku autobusi</span><p>Esošajā dalībnieku lietotnē: izkāpšanas sloti (vieta × 10 min × 2 autobusi) un GPS no šoferu darba telefoniem; kavētājus pārvirza uz brīvu vietu, pirms nobīde iet pa ķēdi</p></li>
+          <li><span class="rows__name">C · Naktsmītnes</span><p>Viens reģistrs “telpa × nakts”, kurā dubultrezervācija nav iespējama; 3 sistēmas sinhronizē, skolas no data.gov.lv, reģistrēšanās ar QR</p></li>
+        </ul>
+      </div>
+      <div class="span-5 start-8 stack-5">
+        <p class="t-label muted">Ko apzināti neņemam</p>
+        <ul class="rows"><li><span class="rows__name">#2 Info</span><p>daļēji sedz A (ekrāni novirza uz izejām)</p></li><li><span class="rows__name">#3 Ūdens</span><p>loģistikas jautājums, risināms ar papildu punktiem bez datu sistēmas</p></li><li><span class="rows__name">#6 Apmeklētāju skaits</span><p>operatoru dati prasa ilgu DPO izvērtējumu; daļu dod A skaitītāji un e-taloni</p></li><li><span class="rows__name">#7 Mediķi</span><p>NMPD jau plāno pēc maršruta; varam iedot A datus</p></li><li><span class="rows__name">#9 Ēdiens</span><p>tirgotāju bizness</p></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dati" aria-labelledby="dati-h">
+    <div class="wrap grid grid--top">
+      <div class="span-7 stack-5">
+        <div class="section-head"><h2 id="dati-h">Ko jau rāda īstie dati. <span class="muted">Tramvajs 11 noslēguma koncerta dienā 2023. gadā.</span></h2>
+        <p>Sarkanā līnija ir 8. jūlijs, zilā parasta sestdiena. Avots: Rīgas satiksmes e-talonu validācijas, data.gov.lv.</p></div>
+        <div class="frame"><img class="frame__img" src="img/tram11-chart.jpg" alt="Tramvaja 11 validācijas ik 15 minūtes 8. un 15. jūlijā 2023" width="1215" height="450" loading="lazy"></div>
+      </div>
+      <div class="span-4 start-9 stats" data-moment="counter-rolls">
+        <div class="stat"><p class="t-stat">21 392</p><p class="t-small muted">validācijas koncerta dienā, parastā sestdienā 6 149</p></div>
+        <div class="stat"><p class="t-stat">908</p><p class="t-small muted">validācijas 15 minūtēs pirms koncerta, parasti 197</p></div>
+        <div class="stat"><p class="t-stat">200</p><p class="t-small muted">validācijas 15 minūtēs pēc koncerta: pūli e-taloni neredz</p></div>
+        <div class="stat"><p class="t-stat">128</p><p class="t-small muted">iestādes 6 km no Mežaparka, naktsmītņu kandidātes</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="plusma" aria-labelledby="plusma-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="plusma-h">Seši avoti, viena noliktava. <span class="muted">Bez operatoru un personas datiem.</span></h2></div>
+      <div class="panel"><div class="dg" data-diagram><script type="application/json">{"layout": "fanin", "alt": "Izeju skaitītāji, RS grafiks, 2023. gada e-taloni, autobusu GPS, naktsmītņu sistēmas un skolu saraksts plūst vienā PODI datu noliktavā un dispečeru panelī.", "sources": [{"label": "Izeju skaitītāji", "icon": "ui:users", "sub": "vārti 5–11"}, {"label": "RS grafiks", "icon": "ui:map-pin", "sub": "GTFS"}, {"label": "E-taloni 2023", "icon": "ui:credit-card", "sub": "data.gov.lv"}, {"label": "Autobusu GPS", "icon": "ui:truck", "sub": "darba telefoni"}, {"label": "Naktsmītnes", "icon": "ui:list-checks", "sub": "3 sistēmas"}, {"label": "Skolas", "icon": "ui:landmark", "sub": "IKSD"}], "target": {"label": "PODI datu noliktava", "icon": "ui:database"}, "then": {"label": "Dispečeru panelis", "icon": "ui:monitor", "meta": "ik 5 min"}}</script></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="risinajums" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="risinajums-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="risinajums-h">Kā tas strādā svētku dienā</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step"><h3>B · Autobusi izkāpj savā slotā</h3><p>Katrai vietai 2 autobusi uz 10 minūtēm. GPS no šoferu darba telefoniem pārvirza kavētāju, pirms nobīde aiziet pa ķēdi.</p><figure class="mo-pc__visual"><img src="img/b-buses.jpg" alt="Dispečeru panelis 10:00 ar autobusu brīdinājumiem" width="1800" height="1200"></figure></li>
+          <li class="mo-pc__step"><h3>C · Katrai grupai sava telpa</h3><p>Viens reģistrs “telpa × nakts”, kurā dubultrezervācija nav iespējama. Ietilpība pēc platības, reģistrēšanās ar QR.</p><figure class="mo-pc__visual"><img src="img/c-lodging.jpg" alt="Karte ar tramvaja 11 maršrutu un naktsmītņu kandidātēm" width="1800" height="1200"></figure></li>
+          <li class="mo-pc__step"><h3>A · Mājās vārtu grupās</h3><p>Izeju skaitītāji pie vārtiem 5–11 un prognoze pēc programmas. Papildu tramvaji 30 minūtes pirms beigām, stjuarti izlaiž pa grupām.</p><figure class="mo-pc__visual"><img src="img/a-exits.jpg" alt="Dispečeru panelis 23:30 ar vārtu slodzi un tramvaju jaudu" width="1800" height="1200"></figure></li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="budzets" aria-labelledby="budzets-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head"><h2 id="budzets-h">50 000 € tikai tehnoloģijām. <span class="muted">PODI algas sedz pilsēta.</span></h2>
+      <p>Lielākās pozīcijas ir tās, kas nomaina Excel un trīs sistēmas: autobusu sloti un vienotais naktsmītņu reģistrs.</p></div>
+      <ul class="rows span-6 start-7"><li><span class="rows__name">Izeju un pieturu skaitītāji (noma)</span><span class="rows__value">8 000 €</span></li><li><span class="rows__name">RS grafika/jaudas integrācija + 2023 validāciju modelis</span><span class="rows__value">6 000 €</span></li><li><span class="rows__name">Autobusu GPS saites + slotu rezervācija</span><span class="rows__value">9 000 €</span></li><li><span class="rows__name">Vienotais naktsmītņu reģistrs + 3 sistēmu integrācija</span><span class="rows__value">9 000 €</span></li><li><span class="rows__name">PODI DWH un straumes</span><span class="rows__value">5 000 €</span></li><li><span class="rows__name">Dispečeru panelis</span><span class="rows__value">6 000 €</span></li><li><span class="rows__name">Testi un ģenerālmēģinājums</span><span class="rows__value">3 000 €</span></li><li><span class="rows__name">Rezerve</span><span class="rows__value">4 000 €</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="pieradijums" aria-labelledby="pieradijums-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5 section-head"><h2 id="pieradijums-h">Kā pierādīsim domei. <span class="muted">Seši skaitļi pret 2028. gadu.</span></h2>
+      <p>Mēram procesu, ne tikai incidentus, lai pierādījums būtu arī tad, ja nekas slikts nenotiek.</p></div>
+      <ul class="rows span-6 start-7"><li><span class="rows__name">Laiks, līdz Mežaparks iztukšojas<small>2028: 60 000 pie izejām vienlaikus, satiksme paralizēta · avots: izeju skaitītāji</small></span><span class="rows__value">≤ 75 min</span></li><li><span class="rows__name">Ilgākā gaidīšana tramvaja pieturā<small>2028: 2 h rindas · avots: pieturu skaitītāji</small></span><span class="rows__value">≤ 20 min</span></li><li><span class="rows__name">Pustukšie / pārpildītie reisi<small>2028: tukši vai pārpildīti · avots: pieturu skaitītāji + GTFS jauda</small></span><span class="rows__value">&lt; 10 %</span></li><li><span class="rows__name">Autobusi, kas izkāpj savā slotā<small>2028: ~300 autobusi pēc Excel, vietas sastrēga · avots: GPS saite + stjuartu atzīmes</small></span><span class="rows__value">≥ 90 %</span></li><li><span class="rows__name">Kolektīvi, kas nokavē uzstāšanos<small>2028: nav mērīts · avots: dalībnieku reģistrs</small></span><span class="rows__value">0</span></li><li><span class="rows__name">Dubultrezervācijas<small>2028: skolas rezervētas divreiz, 3 sistēmas · avots: vienotais reģistrs</small></span><span class="rows__value">0</span></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="testi" aria-labelledby="testi-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="testi-h">Ko testētu vispirms. <span class="muted">Trīs testi ar apstāšanās kritērijiem.</span></h2></div>
+      <div class="grid">
+        <article class="card span-4"><p class="t-label muted">1. mēnesis</p><h3>Naktsmītņu reģistrs</h3><p>Importējam trīs sistēmas un saskaitām konfliktus. Ja tos nevar atrisināt automātiski, reģistru nepalaižam.</p></article>
+        <article class="card span-4"><p class="t-label muted">2. mēnesis</p><h3>Skaitītāji Rīgas maratonā</h3><p>Izeju skaitītāji un prognoze 30 un 60 minūtes uz priekšu. Apstājamies, ja kļūda pārsniedz 30 %.</p></article>
+        <article class="card span-4"><p class="t-label muted">3. mēnesis</p><h3>Ģenerālmēģinājums</h3><p>20 autobusi ar slotiem un GPS. Apstājamies, ja savā slotā ierodas mazāk par 70 %.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pilseta" aria-labelledby="pilseta-h">
+    <div class="wrap grid grid--top">
+      <div class="span-4 section-head"><h2 id="pilseta-h">Ko mainīja pilsētas atbildes. <span class="muted">Katra atbilde mainīja risinājumu.</span></h2></div>
+      <ul class="rows span-7 start-6"><li><span class="rows__name">Satiksmes departaments<small>Dati ir, daļa publiski data.gov.lv; PODI algas sedz pilsēta, 50k ir papildus</small></span><p>Budžetā tikai tehnoloģijas un dati; ielādējām data.gov.lv datus</p></li><li><span class="rows__name">Datu aizsardzības speciālists<small>Šūnu apraide/operatoru dati: “are you sure… paies laiks”</small></span><p>Atteicāmies no operatoru datiem; tikai agregāti un grupu dati</p></li><li><span class="rows__name">Satiksmes departaments<small>Vārtu skaitītāji skaita tikai ienākošos; e-taloni tikai vēsturiski; tramvaju GPS ieviešana 3 gadi</small></span><p>Jauni izeju un pieturu skaitītāji; papildu tramvaji pēc prognozes, nevis GPS</p></li><li><span class="rows__name">Datu aizsardzības speciālists<small>Autobusus var pārplānot; vietā 2 autobusi; GPS ar pārvadātāja vienošanos un darba telefoniem</small></span><p>Sloti “vieta × 10 min × 2 autobusi”; GPS tikai ar vienošanos</p></li><li><span class="rows__name">Mērs<small>3 sistēmas: meklējiet iepirkuma uzvarētājus; pilsēta var noteikt vienoto reģistru; ietilpība ir zināma</small></span><p>Vienotais reģistrs no noteikta datuma; ietilpība pēc ugunsdrošības prasībām</p></li><li><span class="rows__name">Festivāla organizators<small>Cilvēki neies projām dziesmu laikā; programmas pagarinājums “jo mazāk, jo labāk”</small></span><p>Sektoru izlaišana ar stjuartiem bez programmas pagarināšanas</p></li></ul>
+    </div>
+  </section>
+</main>
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Apstipriniet 50&nbsp;000&nbsp;€ un trīs testus</h2><p class="t-lead">Pēc svētkiem domei seši skaitļi pret 2028. gadu, nevis “viss bija labi”.</p></div>
+        <a class="btn btn--primary" href="../#centrs">Atvērt demo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Šķēres</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">Š</span>Šķēres</a>
+          <p class="footer__lede">PODI darba grupas priekšlikums Dziesmu un deju svētkiem.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Risinājums</h3><ul><li><a href="#izvele">Izvēle</a></li><li><a href="#risinajums">Svētku diena</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Dati</h3><ul><li><a href="#dati">2023. gads</a></li><li><a href="#plusma">Plūsma</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Nauda</h3><ul><li><a href="#budzets">Budžets</a></li><li><a href="#pieradijums">Pierādījums</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Demo</h3><ul><li><a href="../#centrs">Vadības centrs</a></li><li><a href="../prezentacija.html">Prezentācija v1</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>Komanda Šķēres · 2026 · dati: data.gov.lv, Rīgas satiksme, Rīgas dome</span></div>
+    </div>
+  </div>
+</footer>
+<script>
+/* presenter keys: arrows and PageUp/PageDown move one screen (section) at a time */
+addEventListener("keydown", (ev) => {
+  if (ev.target.closest("input, textarea")) return;
+  const dir = ["ArrowRight", "ArrowDown", "PageDown", " "].includes(ev.key) ? 1 : ["ArrowLeft", "ArrowUp", "PageUp"].includes(ev.key) ? -1 : 0;
+  if (!dir) return;
+  ev.preventDefault();
+  const stops = [...document.querySelectorAll("main > section, footer.closing")].flatMap((s) => { const n = s.id === "risinajums" ? 3 : 1; return Array.from({ length: n }, (_, i) => s.offsetTop + i * innerHeight); });
+  const y = scrollY + 2;
+  const next = dir > 0 ? stops.find((t) => t > y + 4) : [...stops].reverse().find((t) => t < y - 4);
+  if (next !== undefined) scrollTo({ top: next, behavior: "smooth" });
+});
+</script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>

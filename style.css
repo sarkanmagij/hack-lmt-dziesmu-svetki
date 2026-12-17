@@ -46,3 +46,4 @@ details { background:#fff; border: 1px solid var(--line); padding: 10px 14px; ma
 @media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; } }
 
 .tabs a.present { margin-left:auto; background: var(--yellow); border: 2px solid var(--ink); border-bottom: 0; }
+.tabs a.present2 { margin-left: 6px; background: #0d7480; color: #fff; }
