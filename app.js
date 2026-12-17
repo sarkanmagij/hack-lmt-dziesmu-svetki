@@ -131,6 +131,9 @@ function renderStatic() {
     <p>PODI darba grupa: <b>50 000 €</b> un <b>3 mēneši</b>. Izvēlēties 3–4 problēmas no 10 un pamatot. Vērtē: lēmumu pamatotību un ekonomisko efektivitāti.</p>
     <p><b>Mūsu fokuss:</b> ${esc(P.focus)}</p><p>Iesniedzam: Shēma v1 (iesniegta), Shēma v2 (pēc incidentiem), Slaids domei, vienlapis. Pilsētas atbildes: cilne “Incidenti”.</p>
     <p>Komandas panelis: <a href="https://3-64-64-72.sslip.io/t/uvfwd7" target="_blank" rel="noreferrer">3-64-64-72.sslip.io/t/uvfwd7</a> · Repo: <code>sarkanmagij/hack-lmt-dziesmu-svetki</code> (docs/uzdevums.md, docs/plans.md)</p>
+    <h3>Pilsētas atbildes → ko mainījām</h3>
+    <table class="schema"><thead><tr><th>Kas</th><th>Ko atbildēja</th><th>Ko mainījām risinājumā</th></tr></thead>
+    <tbody>${(P.cityLog || []).map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>
     <img src="docs/paraugs.png" alt="Paraugs" style="max-width:100%;border:1px solid #ccc">`;
 }
 

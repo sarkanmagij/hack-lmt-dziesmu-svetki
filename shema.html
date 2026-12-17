@@ -1,0 +1,16 @@
+<!doctype html><html lang="lv"><head><meta charset="utf-8"><title>Šķēres · shēma</title><meta name="robots" content="noindex"><style>
+@page { size: A3 landscape; margin: 10mm; } body { font-family: Inter, Arial, sans-serif; color:#111; margin:0; }
+h1 { font-size: 25px; margin: 0 0 4px; } .sub { margin:0 0 10px; font-size: 13px; color:#444; }
+table { width:100%; border-collapse: collapse; table-layout: fixed; } th { background:#1d1b18; color:#fff; font-size:13px; padding:7px; text-align:left; }
+td { border:1.5px solid #1d1b18; padding:7px; font-size:11.3px; vertical-align:top; line-height:1.33; }
+td.row { background:#ffd23f; font-weight:800; font-size:14px; } td.row small { display:block; font-weight:600; font-size:11px; margin-top:4px; }
+.budget { margin-top:10px; border:2px solid #1d1b18; padding:8px 10px; font-size:13px; background:#f6f1e4; } .foot { margin-top:8px; font-size:11.5px; color:#333; }
+</style></head><body><div id="o"></div><script src="data.js"></script><script>
+const P=window.PODI;
+document.getElementById("o").innerHTML=`<h1>Šķēres · PODI: “Ikviens nokļūst uz svētkiem un mājās droši, un mēs to pierādām ar datiem”</h1>
+<p class="sub">Shēma ${P.schemaVersion}. Fokuss: kā cilvēki <b>atbrauc</b> (B: dalībnieku autobusi), kur <b>pārnakšņo</b> (C: naktsmītnes) un kā <b>tiek mājās</b> (A: tramvaji un iziešana). Viens PODI DWH un dispečeru panelis visām trim; bez operatoru un personas datiem.</p>
+<table><thead><tr><th style="width:9%">Problēma</th>${P.columns.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>
+${P.rows.map(r=>`<tr><td class="row">${r.name}<small>${r.tag}</small></td>${r.cells.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>
+<div class="budget"><b>Budžets 50 000 € (PODI algas jau sedz pilsēta):</b> ${P.budget.map(([k,v])=>`${k} ${v/1000}k`).join(" · ")}</div>
+<p class="foot"><b>Kā pierādīsim:</b> pret 2028: ${P.proof.map(r=>`${r[0].toLowerCase()} ${r[2]}`).join("; ")}. <b>Neņemam:</b> ${P.notDoing.map(([k,w])=>`${k} (${w})`).join("; ")}.</p>`;
+</script></body></html>
