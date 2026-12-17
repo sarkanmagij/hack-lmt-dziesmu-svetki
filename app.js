@@ -56,14 +56,14 @@ function alerts(s, mode) {
 // ---------------------------------------------------------------- map
 let map, layers = {};
 function initMap() {
-  map = L.map("map", { scrollWheelZoom: false }).setView([56.977, 24.123], 13);
+  map = L.map("map", { scrollWheelZoom: false }).setView([56.979, 24.13], 13);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
   layers.route = L.polyline(P.route, { color: "#c8312b", weight: 6, opacity: 0.7 }).addTo(map).bindTooltip("Gājiena maršruts");
   for (const z of P.zones) {
     if (z.kind === "route") continue;
     layers[z.id] = L.circleMarker([z.lat, z.lng], { radius: 10, weight: 2, color: "#1d1b18", fillOpacity: 0.8 }).addTo(map).bindTooltip(z.name);
   }
-  layers.crowd = L.circle([56.9963, 24.1207], { radius: 300, color: "#1f4fd1", weight: 1, fillOpacity: 0.25 }).addTo(map);
+  layers.crowd = L.circle([57.0008, 24.1398], { radius: 300, color: "#1f4fd1", weight: 1, fillOpacity: 0.25 }).addTo(map);
   layers.routeCrowd = L.circle([56.9566, 24.1186], { radius: 200, color: "#c8312b", weight: 1, fillOpacity: 0.2 }).addTo(map);
 }
 const loadColor = (v) => (v >= 80 ? "#c8312b" : v >= 55 ? "#f0a020" : "#2e8b57");

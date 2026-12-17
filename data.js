@@ -66,12 +66,12 @@ window.PODI = {
   ],
   // Mežaparks and the procession route (approximate, for the mock map)
   zones: [
-    { id: "estrade", name: "Lielā estrāde", lat: 56.9963, lng: 24.1207, kind: "park" },
-    { id: "exit1", name: "Izeja 1 (Kokneses pr.)", lat: 56.9906, lng: 24.1235, kind: "exit", cap: 9000 },
-    { id: "exit2", name: "Izeja 2 (Hamburgas iela)", lat: 56.9978, lng: 24.1318, kind: "exit", cap: 6000 },
-    { id: "exit3", name: "Izeja 3 (Ezermalas iela)", lat: 57.0016, lng: 24.1172, kind: "exit", cap: 5000 },
-    { id: "tram", name: "Tramvajs 11 · Mežaparks", lat: 56.9930, lng: 24.1375, kind: "tram" },
-    { id: "waterA", name: "Ūdens punkts A (estrāde)", lat: 56.9952, lng: 24.1176, kind: "water" },
+    { id: "estrade", name: "Lielā estrāde", lat: 57.0008, lng: 24.1398, kind: "park" },
+    { id: "exit1", name: "Izeja 1 (Kokneses pr.)", lat: 56.9968, lng: 24.1352, kind: "exit", cap: 9000 },
+    { id: "exit2", name: "Izeja 2 (Hamburgas iela)", lat: 57.0030, lng: 24.1480, kind: "exit", cap: 6000 },
+    { id: "exit3", name: "Izeja 3 (Ezermalas iela)", lat: 57.0058, lng: 24.1335, kind: "exit", cap: 5000 },
+    { id: "tram", name: "Tramvajs 11 · Mežaparks", lat: 56.9990, lng: 24.1490, kind: "tram" },
+    { id: "waterA", name: "Ūdens punkts A (estrāde)", lat: 56.9998, lng: 24.1368, kind: "water" },
     { id: "waterB", name: "Ūdens punkts B (gājiens)", lat: 56.9566, lng: 24.1186, kind: "water" },
     { id: "route", name: "Gājiena maršruts", lat: 56.9555, lng: 24.1160, kind: "route" },
   ],
