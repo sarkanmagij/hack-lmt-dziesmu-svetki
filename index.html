@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Šķēres · PODI vadības centrs</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">✂️ <b>Šķēres</b> · PODI vadības centrs <span class="muted">Dziesmu un deju svētki 2033 · mock dati</span></div>
+  <div id="clock" class="clock"></div>
+</header>
+<nav class="tabs">
+  <a href="#centrs" data-tab="centrs">Vadības centrs</a>
+  <a href="#incidenti" data-tab="incidenti">Incidenti <span id="inc-count" class="pill" hidden></span></a>
+  <a href="#shema" data-tab="shema">Shēma</a>
+  <a href="#jautajumi" data-tab="jautajumi">Žūrijas jautājumi</a>
+  <a href="#pieradijums" data-tab="pieradijums">Pierādījums domei</a>
+  <a href="#uzdevums" data-tab="uzdevums">Uzdevums</a>
+</nav>
+
+<main>
+<section id="tab-centrs" class="tab">
+  <div class="controls">
+    <label>Laiks <input id="t" type="range" min="0" max="64" step="1" value="44"> <b id="t-out"></b></label>
+    <button id="play" class="btn">▶ Atskaņot dienu</button>
+    <label class="seg"><input type="radio" name="mode" value="podi" checked> 2033 ar PODI</label>
+    <label class="seg"><input type="radio" name="mode" value="2028"> 2028 bez sistēmas</label>
+    <label>Temperatūra <select id="heat"><option value="0">pēc prognozes</option><option value="4">+4 °C (karstuma vilnis)</option></select></label>
+  </div>
+  <div class="grid">
+    <div id="map"></div>
+    <div class="side">
+      <div class="kpis" id="kpis"></div>
+      <h3>Brīdinājumi un ieteiktā rīcība</h3>
+      <div id="alerts"></div>
+    </div>
+  </div>
+  <p class="note">Visi skaitļi ir simulēti (mock). Modelis: zonu blīvums no operatoru agregātiem + vārtu skaitītāji; tramvaju jauda no RS; karstums no LVĢMC prognozes. Slīdnis = 15 min solis no 08:00 līdz 24:00.</p>
+</section>
+
+<section id="tab-incidenti" class="tab" hidden>
+  <h2>Incidenti no paneļa (dzīvi)</h2>
+  <p class="muted" id="phase"></p>
+  <div id="incidents"></div>
+  <h3>Sarakste ar pilsētu</h3>
+  <div id="messages"></div>
+</section>
+
+<section id="tab-shema" class="tab" hidden>
+  <div class="row-between"><h2>Shēma <span id="schema-ver"></span></h2><button class="btn" onclick="window.print()">Drukāt / PDF</button></div>
+  <div id="schema"></div>
+</section>
+
+<section id="tab-jautajumi" class="tab" hidden>
+  <h2>Atbildes uz žūrijas jautājumiem</h2>
+  <div id="qa"></div>
+</section>
+
+<section id="tab-pieradijums" class="tab" hidden>
+  <h2>Kā pierādīsim domei, ka investīcija atmaksājās</h2>
+  <div id="proof"></div>
+</section>
+
+<section id="tab-uzdevums" class="tab" hidden>
+  <div id="brief"></div>
+</section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
